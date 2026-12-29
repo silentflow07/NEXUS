@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Rajdhani:wght@400;500;600&family=Cinzel:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#080512">
 <title>NEXUS — Digital Gateway</title>
 
@@ -560,6 +560,1364 @@ html.signal-panic #scene canvas {
   .signal-glitch.active, html.signal-panic #scene canvas { animation: none !important; }
   .speed-frame, .speed-grid-plane, .speed-horizon { animation-duration: 1.4s !important; }
 }
+
+
+/* ==========================================================
+   NEXUS WORLD EXPLORATION ENGINE
+   Invitation → real 3D crystal → dimensional transit → guide
+========================================================== */
+[hidden] { display: none !important; }
+
+.world-invite {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .8s ease, visibility .8s;
+  color: #eaf8ff;
+  font-family: 'Rajdhani', 'Segoe UI', sans-serif;
+}
+.world-invite.active { opacity: 1; visibility: visible; }
+.world-invite-backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(15,57,86,.28), transparent 42%),
+    rgba(2,7,17,.88);
+  backdrop-filter: blur(12px) brightness(.48);
+}
+.world-invite-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .22;
+  background-image:
+    linear-gradient(rgba(121,204,239,.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(121,204,239,.12) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at center, #000 12%, transparent 78%);
+}
+.invite-content {
+  position: relative;
+  z-index: 1;
+  width: min(780px, 94vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: min(760px, 92vh);
+  padding: 28px 18px;
+}
+.invite-kicker {
+  color: #83cce8;
+  font: 500 10px 'Orbitron', Consolas, monospace;
+  letter-spacing: .34em;
+  opacity: 0;
+  transform: translateY(9px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.world-invite.active .invite-kicker { opacity: 1; transform: translateY(0); }
+.invite-title {
+  max-width: 760px;
+  min-height: 1.35em;
+  margin: 27px 0 0;
+  color: #f0faff;
+  font: 500 clamp(20px, 3.1vw, 33px) 'Orbitron', 'Segoe UI', sans-serif;
+  line-height: 1.5;
+  letter-spacing: .075em;
+  text-shadow: 0 0 22px rgba(112,207,255,.26);
+}
+.invite-question {
+  min-height: 1.8em;
+  max-width: 610px;
+  margin: 13px 0 0;
+  color: #a9c7d9;
+  font: 500 clamp(15px, 1.7vw, 19px) 'Rajdhani', 'Segoe UI', sans-serif;
+  letter-spacing: .07em;
+  line-height: 1.75;
+}
+.invite-title.typing::after,
+.invite-question.typing::after,
+.world-title.typing::after,
+.world-lead.typing::after,
+.guide-message.typing::after {
+  content: "";
+  display: inline-block;
+  width: 1px;
+  height: .9em;
+  margin-left: .12em;
+  vertical-align: -.06em;
+  background: currentColor;
+  box-shadow: 0 0 9px currentColor;
+  animation: worldTypeCursor .72s steps(2,end) infinite;
+}
+@keyframes worldTypeCursor { 50% { opacity: 0; } }
+
+.crystal-stage {
+  position: relative;
+  width: min(360px, 78vw);
+  height: min(330px, 40vh);
+  min-height: 235px;
+  margin-top: 8px;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: translateY(20px) scale(.88);
+  filter: blur(7px);
+  transition: opacity 1s cubic-bezier(.2,.7,.2,1), transform 1s cubic-bezier(.2,.7,.2,1), filter 1s ease;
+  pointer-events: none;
+}
+.crystal-stage.ready {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+  pointer-events: auto;
+}
+.crystal-stage::before {
+  content: "";
+  position: absolute;
+  width: 82%;
+  height: 72%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(91,190,244,.2), rgba(103,161,220,.07) 44%, transparent 72%);
+  filter: blur(18px);
+  animation: crystalAura 4s ease-in-out infinite;
+}
+@keyframes crystalAura { 50% { transform: scale(1.17); opacity: .68; } }
+.crystal-orbit {
+  position: absolute;
+  width: 82%;
+  height: 33%;
+  border: 1px solid rgba(179,232,255,.24);
+  border-radius: 50%;
+  transform: rotate(-22deg);
+  box-shadow: 0 0 18px rgba(108,205,255,.08);
+  animation: crystalOrbit 14s linear infinite;
+}
+.crystal-orbit.orbit-two {
+  width: 72%;
+  height: 28%;
+  border-color: rgba(220,246,255,.22);
+  transform: rotate(58deg);
+  animation-direction: reverse;
+  animation-duration: 19s;
+}
+.crystal-orbit.orbit-three {
+  width: 92%;
+  height: 42%;
+  border-color: rgba(115,188,243,.14);
+  transform: rotate(82deg);
+  animation-duration: 23s;
+}
+@keyframes crystalOrbit { to { rotate: 360deg; } }
+.crystal-enter {
+  position: relative;
+  z-index: 2;
+  width: min(260px, 66vw);
+  height: min(260px, 66vw);
+  max-height: 260px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  filter: drop-shadow(0 12px 28px rgba(76,166,224,.19));
+  transition: filter .35s ease, transform .35s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.crystal-enter:hover,
+.crystal-enter:focus-visible {
+  transform: scale(1.055);
+  filter: drop-shadow(0 12px 42px rgba(116,214,255,.38));
+  outline: none;
+}
+.crystal-enter:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(210,246,255,.65);
+  border-radius: 50%;
+}
+#crystalCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.crystal-caption {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  color: #9fdcf4;
+  font: 500 9px 'Orbitron', Consolas, monospace;
+  letter-spacing: .3em;
+  text-shadow: 0 0 14px rgba(108,211,255,.4);
+  opacity: .86;
+}
+.invite-dismiss {
+  margin-top: 14px;
+  padding: 10px 15px;
+  border: 1px solid rgba(142,194,221,.24);
+  background: rgba(9,24,39,.45);
+  color: #799fb6;
+  font: 9px Consolas, monospace;
+  letter-spacing: .17em;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity .7s ease, border-color .3s ease, color .3s ease;
+}
+.world-invite.active .invite-dismiss { opacity: .8; }
+.invite-dismiss:hover { color: #e6f8ff; border-color: rgba(160,224,250,.6); }
+
+/* Full-screen dimensional transit between the selected system and its world. */
+.world-travel {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  overflow: hidden;
+  background: #020817;
+  color: #eafaff;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .65s ease, visibility .65s;
+}
+.world-travel.active { opacity: 1; visibility: visible; }
+.world-travel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(82,170,224,.13), transparent 48%), #020817;
+}
+.travel-readout {
+  position: absolute;
+  z-index: 4;
+  top: 10%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: #8fd7f6;
+  font: 500 10px 'Orbitron', Consolas, monospace;
+  letter-spacing: .34em;
+  text-shadow: 0 0 18px rgba(92,197,255,.3);
+}
+.travel-title {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 50%;
+  width: 92vw;
+  transform: translate(-50%,-50%);
+  text-align: center;
+  color: #f1fbff;
+  font: 500 clamp(24px, 4.8vw, 52px) 'Orbitron', 'Segoe UI', sans-serif;
+  letter-spacing: .12em;
+  text-shadow: 0 0 28px rgba(104,203,255,.45);
+}
+.travel-portal {
+  position: absolute;
+  inset: 0;
+  perspective: 1000px;
+  overflow: hidden;
+  opacity: .9;
+}
+.travel-portal::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  transform: translate(-50%,-50%);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 14px 6px #e9fbff, 0 0 65px 28px rgba(76,193,255,.42), 0 0 150px 75px rgba(65,107,255,.22);
+}
+.travel-frame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(48vw, 760px);
+  height: min(52vh, 540px);
+  border: 1px solid rgba(183,235,255,.53);
+  box-shadow: inset 0 0 28px rgba(91,199,255,.12), 0 0 22px rgba(88,190,255,.13);
+  border-radius: 3px;
+  transform: translate(-50%,-50%) scale(.08);
+  opacity: 0;
+}
+.world-travel.active .travel-frame { animation: worldFrameRush 2.25s cubic-bezier(.16,.62,.14,1) infinite; }
+.travel-frame:nth-child(2) { animation-delay: -.38s !important; border-color: rgba(221,249,255,.36); }
+.travel-frame:nth-child(3) { animation-delay: -.76s !important; width: min(58vw,900px); height: min(63vh,640px); }
+.travel-frame:nth-child(4) { animation-delay: -1.14s !important; border-color: rgba(111,216,255,.42); }
+.travel-frame:nth-child(5) { animation-delay: -1.52s !important; width: min(39vw,600px); height: min(43vh,420px); }
+.travel-frame:nth-child(6) { animation-delay: -1.9s !important; border-color: rgba(222,249,255,.3); }
+.travel-speed-lines {
+  position: absolute;
+  inset: -20%;
+  opacity: .3;
+  background:
+    linear-gradient(22deg, transparent 49.8%, rgba(130,219,255,.52) 50%, transparent 50.2%),
+    linear-gradient(-22deg, transparent 49.8%, rgba(130,219,255,.52) 50%, transparent 50.2%),
+    linear-gradient(11deg, transparent 49.9%, rgba(200,242,255,.26) 50%, transparent 50.1%),
+    linear-gradient(-11deg, transparent 49.9%, rgba(200,242,255,.26) 50%, transparent 50.1%);
+  mask-image: radial-gradient(ellipse at center, #000 0 3%, transparent 72%);
+}
+.world-travel.speeding .travel-readout,
+.world-travel.speeding .travel-title { animation: readoutVanish .75s ease forwards; }
+.world-travel.speeding .travel-portal { animation: portalBrightness 3.6s ease-in forwards; }
+@keyframes worldFrameRush {
+  0% { transform: translate(-50%,-50%) scale(.08); opacity: 0; }
+  13% { opacity: .76; }
+  72% { opacity: .48; }
+  100% { transform: translate(-50%,-50%) scale(4.1); opacity: 0; filter: blur(5px); }
+}
+@keyframes readoutVanish { to { opacity: 0; filter: blur(5px); transform: translate(-50%,-50%) scale(1.04); } }
+@keyframes portalBrightness { 0% { filter: blur(0); transform: scale(1); } 70% { filter: blur(1px) brightness(1.35); transform: scale(1.03); } 100% { filter: blur(5px) brightness(2.4); transform: scale(1.12); } }
+
+/* The destination is a world, not a conventional content page. */
+.world-experience {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: #eaf7ff;
+  background: var(--world-bg, #071221);
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.025);
+  transition: opacity .85s ease, transform .85s ease, visibility .85s;
+  scrollbar-color: rgba(135,197,226,.35) transparent;
+}
+.world-experience.active { opacity: 1; visibility: visible; transform: scale(1); }
+.world-experience::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .22;
+  background-image:
+    linear-gradient(rgba(153,211,239,.11) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(153,211,239,.11) 1px, transparent 1px);
+  background-size: 58px 58px;
+  mask-image: linear-gradient(to bottom, #000, transparent 94%);
+}
+.world-atmosphere {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 28%, var(--world-glow, rgba(83,183,231,.18)), transparent 54%);
+}
+.world-shell {
+  position: relative;
+  z-index: 1;
+  width: min(1180px, 91vw);
+  margin: 0 auto;
+  padding: 27px 0 185px;
+}
+.world-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0 19px;
+  border-bottom: 1px solid color-mix(in srgb, var(--world-accent) 34%, transparent);
+  color: color-mix(in srgb, var(--world-accent) 78%, white);
+  font: 9px Consolas, monospace;
+  letter-spacing: .19em;
+}
+.world-topbar-brand { font-family: 'Orbitron', sans-serif; font-size: 12px; letter-spacing: .38em; }
+.world-topbar-status { color: rgba(208,235,248,.62); text-align: right; }
+.world-hero {
+  max-width: 930px;
+  margin: clamp(65px, 11vh, 118px) auto 45px;
+  text-align: center;
+}
+.world-eyebrow {
+  color: var(--world-accent);
+  font: 500 10px 'Orbitron', Consolas, monospace;
+  letter-spacing: .32em;
+  opacity: 0;
+  transform: translateY(10px);
+}
+.world-experience.formed .world-eyebrow { animation: worldElementIn .8s .1s ease forwards; }
+.world-title {
+  min-height: 1.3em;
+  margin: 22px 0 0;
+  color: #f1fbff;
+  font: 500 clamp(32px, 6vw, 68px) 'Orbitron', 'Segoe UI', sans-serif;
+  line-height: 1.22;
+  letter-spacing: .07em;
+  text-shadow: 0 0 34px color-mix(in srgb, var(--world-accent) 28%, transparent);
+}
+.world-lead {
+  max-width: 740px;
+  min-height: 3.3em;
+  margin: 21px auto 0;
+  color: rgba(210,232,244,.76);
+  font: 500 clamp(16px, 1.8vw, 20px) 'Rajdhani', 'Segoe UI', sans-serif;
+  line-height: 1.75;
+  letter-spacing: .035em;
+}
+.world-section-label {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 50px 0 20px;
+  color: color-mix(in srgb, var(--world-accent) 86%, white);
+  font: 500 9px 'Orbitron', Consolas, monospace;
+  letter-spacing: .28em;
+  opacity: 0;
+}
+.world-section-label::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, color-mix(in srgb, var(--world-accent) 48%, transparent), transparent); }
+.world-experience.formed .world-section-label { animation: worldElementIn .7s .2s ease forwards; }
+.world-modules {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 14px;
+}
+.world-module {
+  position: relative;
+  min-height: 190px;
+  padding: 25px 24px 23px;
+  overflow: hidden;
+  text-align: left;
+  border: 1px solid color-mix(in srgb, var(--world-accent) 25%, transparent);
+  background: linear-gradient(135deg, rgba(255,255,255,.065), rgba(255,255,255,.018));
+  box-shadow: inset 0 0 32px rgba(255,255,255,.018);
+  opacity: 0;
+  transform: translateY(24px) scale(.985);
+  transition: opacity .7s ease, transform .7s ease, border-color .3s ease, background .3s ease, box-shadow .3s ease;
+  cursor: pointer;
+}
+.world-module.assembled { opacity: 1; transform: translateY(0) scale(1); }
+.world-module::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 100%;
+  background: var(--world-accent);
+  opacity: .75;
+  box-shadow: 0 0 18px var(--world-accent);
+}
+.world-module:hover,
+.world-module.focused {
+  border-color: color-mix(in srgb, var(--world-accent) 75%, white);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--world-accent) 15%, transparent), rgba(255,255,255,.035));
+  box-shadow: 0 10px 34px color-mix(in srgb, var(--world-accent) 12%, transparent), inset 0 0 30px rgba(255,255,255,.025);
+  transform: translateY(-3px);
+}
+.world-module-index {
+  display: block;
+  color: var(--world-accent);
+  font: 500 9px 'Orbitron', Consolas, monospace;
+  letter-spacing: .22em;
+}
+.world-module-title {
+  min-height: 1.4em;
+  margin: 20px 0 0;
+  color: #f0f9ff;
+  font: 500 15px 'Orbitron', 'Segoe UI', sans-serif;
+  letter-spacing: .075em;
+}
+.world-module-description {
+  margin: 11px 0 0;
+  color: rgba(202,225,239,.72);
+  font: 500 15px 'Rajdhani', 'Segoe UI', sans-serif;
+  line-height: 1.65;
+}
+.world-module-hint {
+  display: block;
+  margin-top: 18px;
+  color: color-mix(in srgb, var(--world-accent) 76%, white);
+  font: 9px Consolas, monospace;
+  letter-spacing: .16em;
+  opacity: .78;
+}
+.world-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-top: 42px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(164,211,234,.18);
+}
+.world-footer-note { color: rgba(179,208,226,.5); font: 9px Consolas, monospace; letter-spacing: .15em; }
+.world-return-button,
+.world-guide-reopen {
+  border: 1px solid color-mix(in srgb, var(--world-accent) 50%, transparent);
+  padding: 12px 16px;
+  background: rgba(5,17,31,.55);
+  color: #d9f3ff;
+  font: 9px Consolas, monospace;
+  letter-spacing: .15em;
+  cursor: pointer;
+  transition: background .25s ease, box-shadow .25s ease;
+}
+.world-return-button:hover,
+.world-guide-reopen:hover { background: color-mix(in srgb, var(--world-accent) 18%, transparent); box-shadow: 0 0 20px color-mix(in srgb, var(--world-accent) 17%, transparent); }
+@keyframes worldElementIn { to { opacity: 1; transform: translateY(0); } }
+
+/* The guide arrives only after the destination and all its panels are formed. */
+.world-guide {
+  position: fixed;
+  z-index: 96;
+  right: clamp(16px, 3vw, 38px);
+  bottom: 22px;
+  width: min(590px, calc(100vw - 32px));
+  display: grid;
+  grid-template-columns: 96px minmax(0,1fr);
+  align-items: end;
+  gap: 13px;
+  opacity: 0;
+  transform: translateY(26px) scale(.98);
+  transition: opacity .85s ease, transform .85s cubic-bezier(.2,.7,.2,1);
+  pointer-events: none;
+}
+.world-guide.active { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+.guide-presence {
+  position: relative;
+  width: 94px;
+  height: 116px;
+  display: grid;
+  place-items: center;
+  align-self: end;
+  filter: drop-shadow(0 0 22px color-mix(in srgb, var(--world-accent) 48%, transparent));
+}
+.guide-halo {
+  position: absolute;
+  width: 76px;
+  height: 76px;
+  border: 1px solid color-mix(in srgb, var(--world-accent) 72%, white);
+  border-radius: 50%;
+  box-shadow: inset 0 0 20px color-mix(in srgb, var(--world-accent) 25%, transparent), 0 0 24px color-mix(in srgb, var(--world-accent) 24%, transparent);
+  animation: guideHalo 5s linear infinite;
+}
+.guide-halo.two { width: 94px; height: 43px; transform: rotate(58deg); border-color: rgba(224,247,255,.55); animation-direction: reverse; animation-duration: 7s; }
+.guide-halo.three { width: 94px; height: 43px; transform: rotate(-58deg); border-color: color-mix(in srgb, var(--world-accent) 65%, white); animation-duration: 9s; }
+.guide-core {
+  position: relative;
+  z-index: 2;
+  color: #f5fdff;
+  font-size: 36px;
+  text-shadow: 0 0 10px white, 0 0 27px var(--world-accent), 0 0 48px var(--world-accent);
+  animation: guideCorePulse 2.4s ease-in-out infinite;
+}
+.guide-presence-label {
+  position: absolute;
+  bottom: 0;
+  color: color-mix(in srgb, var(--world-accent) 72%, white);
+  font: 8px Consolas, monospace;
+  letter-spacing: .17em;
+  white-space: nowrap;
+}
+@keyframes guideHalo { to { rotate: 360deg; } }
+@keyframes guideCorePulse { 50% { transform: scale(1.13); opacity: .78; } }
+.guide-panel {
+  padding: 17px 19px 15px;
+  border: 1px solid color-mix(in srgb, var(--world-accent) 38%, transparent);
+  background: rgba(3,13,25,.91);
+  box-shadow: 0 14px 44px rgba(0,0,0,.33), inset 0 0 30px color-mix(in srgb, var(--world-accent) 7%, transparent);
+  backdrop-filter: blur(18px);
+}
+.guide-panel-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: color-mix(in srgb, var(--world-accent) 78%, white);
+  font: 9px 'Orbitron', Consolas, monospace;
+  letter-spacing: .2em;
+}
+.guide-panel-state { color: rgba(196,220,235,.48); font-family: Consolas, monospace; }
+.guide-message {
+  min-height: 3.9em;
+  margin: 12px 0 14px;
+  color: #e5f4fc;
+  font: 500 15px 'Rajdhani', 'Segoe UI', sans-serif;
+  line-height: 1.6;
+}
+.guide-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.guide-control {
+  padding: 8px 10px;
+  border: 1px solid rgba(137,191,219,.25);
+  background: rgba(20,44,64,.62);
+  color: #acd9ed;
+  font: 8px Consolas, monospace;
+  letter-spacing: .1em;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease;
+}
+.guide-control.primary { border-color: color-mix(in srgb, var(--world-accent) 65%, transparent); color: #f1fbff; background: color-mix(in srgb, var(--world-accent) 17%, transparent); }
+.guide-control:hover { border-color: var(--world-accent); background: color-mix(in srgb, var(--world-accent) 18%, transparent); }
+.world-guide-reopen {
+  position: fixed;
+  z-index: 95;
+  right: 24px;
+  bottom: 22px;
+}
+
+@media (max-width: 720px) {
+  .invite-content { padding-bottom: max(28px, env(safe-area-inset-bottom)); }
+  .invite-content { min-height: 90vh; }
+  .crystal-stage { height: 270px; min-height: 220px; }
+  .world-shell { width: 92vw; padding-top: 18px; }
+  .world-topbar { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .world-topbar-status { text-align: left; }
+  .world-hero { margin-top: 58px; }
+  .world-modules { grid-template-columns: 1fr; }
+  .world-module { min-height: 160px; }
+  .world-guide { right: 12px; bottom: 12px; width: calc(100vw - 24px); grid-template-columns: 66px minmax(0,1fr); gap: 7px; }
+  .guide-presence { width: 64px; height: 91px; }
+  .guide-halo { width: 58px; height: 58px; }
+  .guide-halo.two,.guide-halo.three { width: 65px; height: 31px; }
+  .guide-core { font-size: 28px; }
+  .guide-presence-label { font-size: 7px; letter-spacing: .08em; }
+  .guide-panel { padding: 12px; }
+  .guide-message { font-size: 13px; min-height: 4.5em; }
+  .guide-control { padding: 7px 8px; font-size: 7px; }
+  .world-footer { align-items: flex-start; flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .crystal-orbit,.guide-halo,.guide-core,.world-travel.active .travel-frame,
+  .world-travel.speeding .travel-portal { animation: none !important; }
+  .world-invite,.crystal-stage,.world-travel,.world-experience,.world-guide,
+  .world-module,.invite-kicker,.world-eyebrow,.world-section-label { transition-duration: .01ms !important; }
+}
+
+
+
+/* ==========================================================
+   NEXUS WORLD ENGINE — CINEMATIC DETAIL PASS
+   ========================================================== */
+.travel-portal {
+  background:
+    radial-gradient(ellipse at center, rgba(5,12,30,.02) 0 8%, rgba(2,7,20,.18) 24%, rgba(1,5,16,.76) 68%, #01030b 100%),
+    radial-gradient(ellipse at 50% 50%, rgba(70,170,255,.22), transparent 43%);
+  transform-style: preserve-3d;
+}
+.travel-portal::after {
+  content:""; position:absolute; inset:-45%; pointer-events:none;
+  background:
+    radial-gradient(ellipse at center, transparent 0 13%, rgba(104,204,255,.13) 13.3% 13.6%, transparent 14% 26%, rgba(194,237,255,.12) 26.2% 26.45%, transparent 27% 42%, rgba(91,170,255,.1) 42.2% 42.5%, transparent 43%),
+    repeating-conic-gradient(from 0deg at 50% 50%, transparent 0deg 5.8deg, rgba(125,211,255,.12) 6deg 6.16deg, transparent 6.4deg 12deg),
+    radial-gradient(ellipse at 50% 50%, transparent 0 24%, rgba(14,39,78,.12) 42%, rgba(0,0,0,.5) 100%);
+  filter: blur(.25px); opacity:.8;
+  animation: nexusTunnelFly 2.8s linear infinite;
+}
+.travel-speed-lines {
+  opacity:.65;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 7.5%, rgba(134,221,255,.12) 7.6% 7.72%, transparent 7.9% 15%),
+    repeating-linear-gradient(0deg, transparent 0 11%, rgba(134,221,255,.1) 11.1% 11.22%, transparent 11.4% 22%),
+    linear-gradient(22deg, transparent 49.6%, rgba(170,232,255,.78) 49.9%, transparent 50.2%),
+    linear-gradient(-22deg, transparent 49.6%, rgba(170,232,255,.78) 49.9%, transparent 50.2%);
+  mask-image: radial-gradient(ellipse at center, transparent 0 5%, #000 20% 62%, transparent 78%);
+  animation: nexusTunnelGrid .85s linear infinite;
+}
+.world-travel.speeding .travel-portal::after { animation-duration:.72s; opacity:1; filter:blur(1.4px) brightness(1.5); }
+.world-travel.speeding .travel-frame { animation-duration:1.15s; }
+@keyframes nexusTunnelFly { from { transform:scale(.48) rotate(0deg); } to { transform:scale(1.85) rotate(12deg); } }
+@keyframes nexusTunnelGrid { from { transform:scale(.88); opacity:.42; } to { transform:scale(1.5); opacity:.92; } }
+
+/* A layered cyber-city skyline gives each destination a sense of place. */
+.world-atmosphere::after {
+  content:""; position:fixed; left:0; right:0; bottom:0; height:min(39vh,330px);
+  pointer-events:none; opacity:.42;
+  background:
+    linear-gradient(to top, rgba(2,8,18,.94), transparent 92%),
+    repeating-linear-gradient(90deg, transparent 0 24px, color-mix(in srgb, var(--world-accent) 38%, transparent) 25px 26px, transparent 27px 54px),
+    repeating-linear-gradient(0deg, transparent 0 17px, color-mix(in srgb, var(--world-accent) 30%, transparent) 18px 19px, transparent 20px 34px),
+    linear-gradient(90deg, transparent 0 4%, rgba(12,35,57,.9) 4% 8%, transparent 8% 13%, rgba(8,29,51,.85) 13% 18%, transparent 18% 23%, rgba(10,33,55,.85) 23% 30%, transparent 30% 36%, rgba(12,38,60,.9) 36% 42%, transparent 42% 49%, rgba(9,30,54,.9) 49% 57%, transparent 57% 64%, rgba(12,37,60,.88) 64% 71%, transparent 71% 77%, rgba(8,27,48,.9) 77% 85%, transparent 85% 91%, rgba(10,33,54,.9) 91% 96%, transparent 96%);
+  background-size:auto, 100% 100%, 100% 100%, 100% 100%;
+  mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.8) 45%,transparent 100%);
+  filter:drop-shadow(0 0 18px color-mix(in srgb,var(--world-accent) 22%,transparent));
+}
+.world-experience::after {
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:radial-gradient(ellipse at 50% 78%, color-mix(in srgb,var(--world-accent) 10%,transparent), transparent 52%),
+    linear-gradient(180deg,transparent 65%,rgba(0,0,0,.24));
+}
+.world-shell { z-index:2; }
+.world-hero { position:relative; }
+.world-hero::before {
+  content:""; position:absolute; left:50%; top:50%; width:min(780px,90vw); height:260px;
+  transform:translate(-50%,-50%); pointer-events:none; z-index:-1;
+  background:radial-gradient(ellipse, color-mix(in srgb,var(--world-accent) 14%,transparent), transparent 70%);
+  filter:blur(22px);
+}
+.world-module {
+  backdrop-filter:blur(12px);
+  background:linear-gradient(135deg,rgba(10,25,43,.84),rgba(7,16,31,.58));
+  border-color:color-mix(in srgb,var(--world-accent) 34%,transparent);
+}
+.world-module.focused {
+  grid-column:1/-1; min-height:250px; padding:34px clamp(24px,5vw,58px);
+  background:linear-gradient(115deg,color-mix(in srgb,var(--world-accent) 19%,#071421),rgba(5,15,29,.94) 58%,color-mix(in srgb,var(--world-accent) 9%,#071421));
+  box-shadow:0 20px 70px rgba(0,0,0,.3),0 0 44px color-mix(in srgb,var(--world-accent) 17%,transparent),inset 0 0 42px rgba(255,255,255,.035);
+}
+.world-module.focused .world-module-title { font-size:clamp(19px,2.4vw,28px); letter-spacing:.11em; }
+.world-module.focused .world-module-description { max-width:760px; font-size:clamp(17px,1.8vw,21px); }
+.world-module.focused .world-module-hint { margin-top:28px; }
+.world-guide { width:min(720px,calc(100vw - 32px)); grid-template-columns:112px minmax(0,1fr); }
+.guide-presence { width:108px; height:136px; }
+.guide-panel { border-radius:3px; background:linear-gradient(135deg,rgba(5,18,34,.96),rgba(3,10,23,.92)); box-shadow:0 18px 70px rgba(0,0,0,.48),inset 0 0 36px color-mix(in srgb,var(--world-accent) 12%,transparent); }
+.guide-message { font-size:clamp(16px,1.45vw,19px); line-height:1.75; }
+.guide-message.typing::after { content:"▌"; color:var(--world-accent); animation:worldTypeCursor .72s steps(2,end) infinite; }
+@media(max-width:720px) {
+ .world-module.focused { grid-column:auto; min-height:220px; }
+ .world-guide { grid-template-columns:64px minmax(0,1fr); }
+ .guide-presence { width:64px; height:91px; }
+ .world-atmosphere::after { height:26vh; opacity:.25; }
+}
+
+
+
+/* ==========================================================
+   NEXUS V3 — NODE-SPECIFIC TRANSIT ROUTES
+   Each system has its own dimensional architecture.
+   ========================================================== */
+.travel-portal { isolation:isolate; }
+.route-geometry { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:2; perspective:1100px; }
+.route-arch {
+  position:absolute; left:50%; top:50%; width:min(60vw,850px); height:min(66vh,650px);
+  transform:translate(-50%,-50%) scale(.12); opacity:0;
+  border:1px solid color-mix(in srgb,var(--route-accent,#8edfff) 72%,white);
+  box-shadow:inset 0 0 34px color-mix(in srgb,var(--route-accent,#8edfff) 15%,transparent),0 0 32px color-mix(in srgb,var(--route-accent,#8edfff) 24%,transparent);
+  animation:routeArchTravel 2.4s cubic-bezier(.16,.62,.14,1) infinite;
+}
+.route-arch.arch-two { animation-delay:-.8s; width:min(48vw,700px); height:min(54vh,520px); }
+.route-arch.arch-three { animation-delay:-1.6s; width:min(72vw,1000px); height:min(78vh,760px); }
+.route-core {
+  position:absolute; left:50%; top:50%; width:10px; height:10px; border-radius:50%;
+  transform:translate(-50%,-50%); background:#f7fdff;
+  box-shadow:0 0 16px 7px var(--route-accent,#8edfff),0 0 75px 34px color-mix(in srgb,var(--route-accent,#8edfff) 44%,transparent);
+  animation:routeCorePulse 1.6s ease-in-out infinite alternate;
+}
+.route-drift {
+  position:absolute; inset:-25%; opacity:.35;
+  background:repeating-conic-gradient(from 0deg at 50% 50%,transparent 0deg 8deg,color-mix(in srgb,var(--route-accent,#8edfff) 24%,transparent) 8.15deg 8.35deg,transparent 8.6deg 16deg);
+  mask-image:radial-gradient(ellipse at center,transparent 0 9%,#000 24% 56%,transparent 76%);
+  animation:routeDrift 24s linear infinite;
+}
+@keyframes routeArchTravel {
+  0% { transform:translate(-50%,-50%) scale(.12) rotate(0); opacity:0; filter:blur(0); }
+  14% { opacity:.82; }
+  72% { opacity:.52; }
+  100% { transform:translate(-50%,-50%) scale(3.7) rotate(5deg); opacity:0; filter:blur(5px); }
+}
+@keyframes routeCorePulse { to { transform:translate(-50%,-50%) scale(1.8); opacity:.7; } }
+@keyframes routeDrift { to { transform:rotate(360deg) scale(1.2); } }
+
+/* Intelligence: concentric data rings and a precision coordinate lattice. */
+.world-travel.route-intelligence { --route-accent:#62dfff; }
+.world-travel.route-intelligence .travel-portal {
+  background:repeating-radial-gradient(ellipse at 50% 50%,transparent 0 36px,rgba(83,213,255,.12) 37px 38px,transparent 40px 72px),
+    radial-gradient(ellipse at center,#0e4667 0,#041a2e 44%,#010713 82%);
+}
+.world-travel.route-intelligence .route-arch { border-radius:50%; height:min(72vh,700px); }
+.world-travel.route-intelligence .route-drift { background:repeating-conic-gradient(transparent 0 5deg,rgba(94,222,255,.18) 5.1deg 5.25deg,transparent 5.5deg 10deg); }
+
+/* Security: faceted hexagonal vault corridor with indigo prism planes. */
+.world-travel.route-security { --route-accent:#b5a0ff; }
+.world-travel.route-security .travel-portal {
+  background:repeating-conic-gradient(from 30deg at 50% 50%,rgba(160,132,255,.09) 0 1deg,transparent 1.3deg 12deg),
+    radial-gradient(ellipse at center,#30215e 0,#12112d 42%,#050611 83%);
+}
+.world-travel.route-security .route-arch { clip-path:polygon(25% 2%,75% 2%,98% 50%,75% 98%,25% 98%,2% 50%); border-radius:0; }
+.world-travel.route-security .route-arch.arch-two { clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%); }
+.world-travel.route-security .route-drift { background:repeating-linear-gradient(60deg,transparent 0 36px,rgba(187,166,255,.19) 37px 38px,transparent 39px 72px); }
+
+/* Companion: soft orbital passage with pearlescent, elliptical motion. */
+.world-travel.route-companion { --route-accent:#d8c9ff; }
+.world-travel.route-companion .travel-portal {
+  background:radial-gradient(ellipse at 50% 50%,rgba(233,220,255,.2),transparent 13%),
+    repeating-radial-gradient(ellipse at 50% 50%,transparent 0 50px,rgba(221,205,255,.1) 51px 52px,transparent 54px 100px),
+    radial-gradient(ellipse at center,#3a2e62 0,#18142f 44%,#070714 82%);
+}
+.world-travel.route-companion .route-arch { border-radius:50%; transform:translate(-50%,-50%) scale(.12) rotateX(36deg); border-color:rgba(239,230,255,.8); }
+.world-travel.route-companion .route-arch.arch-two { transform:translate(-50%,-50%) scale(.12) rotateY(54deg); }
+.world-travel.route-companion .route-drift { background:repeating-conic-gradient(transparent 0 10deg,rgba(230,213,255,.22) 10.1deg 10.25deg,transparent 10.5deg 20deg); }
+
+/* Live Operations: fast teal scan rails and stacked telemetry gates. */
+.world-travel.route-operations { --route-accent:#63ead7; }
+.world-travel.route-operations .travel-portal {
+  background:repeating-linear-gradient(90deg,transparent 0 7%,rgba(87,238,214,.13) 7.1% 7.25%,transparent 7.4% 14%),
+    repeating-linear-gradient(0deg,transparent 0 9%,rgba(87,238,214,.1) 9.1% 9.25%,transparent 9.4% 18%),
+    radial-gradient(ellipse at center,#10514b 0,#09251f 44%,#03100f 82%);
+}
+.world-travel.route-operations .route-arch { width:min(76vw,1050px); height:min(36vh,340px); border-radius:4px; border-width:2px; }
+.world-travel.route-operations .route-arch.arch-two { height:min(54vh,520px); width:min(48vw,700px); }
+.world-travel.route-operations .route-drift { background:repeating-linear-gradient(90deg,transparent 0 5%,rgba(91,238,216,.22) 5.1% 5.22%,transparent 5.4% 10%); }
+
+/* Development Archive: magenta diamond frames and layered archive planes. */
+.world-travel.route-development { --route-accent:#ff82c4; }
+.world-travel.route-development .travel-portal {
+  background:repeating-linear-gradient(135deg,transparent 0 42px,rgba(255,111,191,.1) 43px 44px,transparent 45px 86px),
+    radial-gradient(ellipse at center,#582447 0,#251329 44%,#0c0712 82%);
+}
+.world-travel.route-development .route-arch { clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%); border-radius:0; }
+.world-travel.route-development .route-arch.arch-two { clip-path:polygon(15% 0,85% 0,100% 50%,85% 100%,15% 100%,0 50%); }
+.world-travel.route-development .route-drift { background:repeating-linear-gradient(45deg,transparent 0 28px,rgba(255,130,196,.17) 29px 30px,transparent 31px 58px); }
+.world-travel.speeding .route-arch { animation-duration:1.15s; }
+.world-travel.speeding .route-drift { animation-duration:3s; opacity:.78; }
+
+/* ==========================================================
+   NEXUS V3 — DEEP EXPLORATION / VISUAL LEARNING ENVIRONMENT
+   ========================================================== */
+.deep-exploration {
+  position:fixed; inset:0; z-index:140; overflow:auto; color:#eaf7ff;
+  opacity:0; visibility:hidden; transition:opacity .55s ease,visibility .55s;
+  background:radial-gradient(ellipse at 52% 0%,color-mix(in srgb,var(--world-accent,#66dfff) 13%,transparent),transparent 48%),#040b16;
+  font-family:'Rajdhani','Segoe UI',sans-serif;
+}
+.deep-exploration.active { opacity:1; visibility:visible; }
+.deep-backdrop { position:fixed; inset:0; pointer-events:none; background:linear-gradient(125deg,rgba(255,255,255,.018),transparent 35%,rgba(255,255,255,.012)); }
+.deep-shell { position:relative; z-index:1; width:min(1500px,96vw); min-height:100%; margin:auto; padding:22px 0 34px; }
+.deep-topbar { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:0 8px 17px; border-bottom:1px solid color-mix(in srgb,var(--world-accent,#66dfff) 24%,transparent); }
+.deep-brand { color:#edfaff; font:600 12px 'Orbitron',sans-serif; letter-spacing:.28em; }
+.deep-brand span { color:var(--world-accent,#66dfff); margin:0 8px; }
+.deep-topbar-right { display:flex; align-items:center; gap:18px; color:color-mix(in srgb,var(--world-accent,#66dfff) 78%,white); font:9px 'Space Mono',monospace; letter-spacing:.12em; }
+.deep-close,.deep-control {
+  border:1px solid color-mix(in srgb,var(--world-accent,#66dfff) 38%,transparent);
+  background:color-mix(in srgb,var(--world-accent,#66dfff) 8%,#071321);
+  color:#d9f3ff; padding:10px 13px; font:9px 'Space Mono',monospace; letter-spacing:.1em; cursor:pointer;
+  transition:background .25s,border-color .25s,transform .25s;
+}
+.deep-close:hover,.deep-control:hover { background:color-mix(in srgb,var(--world-accent,#66dfff) 20%,#071321); border-color:var(--world-accent,#66dfff); transform:translateY(-1px); }
+.deep-layout { display:grid; grid-template-columns:230px minmax(0,1fr); gap:22px; padding-top:22px; }
+.deep-index { align-self:start; position:sticky; top:18px; display:grid; gap:8px; padding:17px 13px; border:1px solid color-mix(in srgb,var(--world-accent,#66dfff) 22%,transparent); background:rgba(7,17,31,.78); backdrop-filter:blur(15px); }
+.deep-index-kicker { padding:2px 7px 12px; color:color-mix(in srgb,var(--world-accent,#66dfff) 76%,white); font:9px 'Space Mono',monospace; letter-spacing:.16em; }
+.deep-index-item { width:100%; padding:13px 11px; border:1px solid transparent; background:transparent; color:#a9c4d7; text-align:left; cursor:pointer; transition:.25s; }
+.deep-index-item span { display:block; color:color-mix(in srgb,var(--world-accent,#66dfff) 75%,white); font:8px 'Space Mono',monospace; letter-spacing:.1em; }
+.deep-index-item strong { display:block; margin-top:7px; font:500 12px 'Rajdhani',sans-serif; letter-spacing:.07em; }
+.deep-index-item:hover,.deep-index-item.active { border-color:color-mix(in srgb,var(--world-accent,#66dfff) 45%,transparent); background:color-mix(in srgb,var(--world-accent,#66dfff) 10%,transparent); color:#f1fbff; }
+.deep-main { min-width:0; }
+.deep-heading-block { padding:18px clamp(8px,2vw,24px) 22px; }
+.deep-eyebrow { color:var(--world-accent,#66dfff); font:9px 'Space Mono',monospace; letter-spacing:.25em; }
+.deep-title { margin:13px 0 8px; color:#f1faff; font:500 clamp(25px,3.2vw,42px) var(--world-font,'Orbitron',sans-serif); letter-spacing:.06em; line-height:1.25; }
+.deep-subtitle { max-width:900px; color:#9bbcd0; font:500 clamp(14px,1.4vw,18px) 'Rajdhani',sans-serif; letter-spacing:.04em; line-height:1.7; }
+.deep-content-grid { display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); gap:16px; }
+.deep-explanation-panel,.deep-visual-panel { min-width:0; min-height:420px; padding:clamp(18px,2.2vw,28px); border:1px solid color-mix(in srgb,var(--world-accent,#66dfff) 28%,transparent); background:linear-gradient(135deg,rgba(11,27,45,.9),rgba(5,13,26,.86)); box-shadow:0 22px 65px rgba(0,0,0,.2),inset 0 0 38px color-mix(in srgb,var(--world-accent,#66dfff) 5%,transparent); backdrop-filter:blur(15px); }
+.deep-panel-kicker { color:color-mix(in srgb,var(--world-accent,#66dfff) 76%,white); font:9px 'Space Mono',monospace; letter-spacing:.18em; }
+.deep-narrative { margin-top:24px; color:#d9eaf4; font:500 17px 'Rajdhani',sans-serif; line-height:1.92; letter-spacing:.015em; white-space:pre-line; }
+.deep-narrative.typing::after { content:'▌'; color:var(--world-accent,#66dfff); animation:worldTypeCursor .72s steps(2,end) infinite; }
+.deep-narrative-foot { display:flex; align-items:center; gap:9px; margin-top:24px; color:#7294a9; font:8px 'Space Mono',monospace; letter-spacing:.1em; }
+.deep-live-dot { width:7px; height:7px; border-radius:50%; background:var(--world-accent,#66dfff); box-shadow:0 0 12px var(--world-accent,#66dfff); }
+.deep-visual-title { margin:18px 0 16px; color:#f0f9ff; font:500 19px var(--world-font,'Orbitron',sans-serif); letter-spacing:.08em; }
+.deep-demo-mount { min-height:250px; display:grid; align-content:center; }
+.deep-visual-caption { margin-top:18px; color:#7e9fb2; font:10px 'Space Mono',monospace; letter-spacing:.04em; line-height:1.7; }
+.deep-footer { display:grid; gap:13px; margin-top:16px; padding:16px clamp(8px,2vw,24px) 0; border-top:1px solid rgba(135,190,215,.13); }
+.deep-disclaimer { color:#758d9d; font:8px 'Space Mono',monospace; letter-spacing:.12em; }
+.deep-controls { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:8px; }
+.deep-control.primary { color:#fff; background:color-mix(in srgb,var(--world-accent,#66dfff) 21%,#071321); }
+
+/* Interactive virtual models shared by all five system worlds. */
+.demo-stage { padding:16px; border:1px solid color-mix(in srgb,var(--world-accent,#66dfff) 23%,transparent); background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--world-accent,#66dfff) 12%,transparent),transparent 70%),rgba(2,9,19,.7); }
+.demo-stage-head { display:flex; justify-content:space-between; gap:10px; color:#789bb0; font:8px 'Space Mono',monospace; letter-spacing:.1em; }
+.demo-stage-head strong { color:var(--world-accent,#66dfff); font-weight:400; }
+.demo-pipeline { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:22px 0 16px; }
+.demo-node { position:relative; min-height:84px; padding:12px 7px; border:1px solid rgba(135,183,210,.2); background:rgba(11,27,43,.8); display:grid; align-content:center; justify-items:center; gap:8px; text-align:center; transition:.3s; }
+.demo-node::after { content:'›'; position:absolute; right:-9px; top:50%; transform:translateY(-50%); z-index:2; color:var(--world-accent,#66dfff); }
+.demo-node:last-child::after { display:none; }
+.demo-node.active { border-color:var(--world-accent,#66dfff); background:color-mix(in srgb,var(--world-accent,#66dfff) 15%,#071321); box-shadow:0 0 24px color-mix(in srgb,var(--world-accent,#66dfff) 13%,transparent); }
+.demo-node-icon { color:var(--world-accent,#66dfff); font-size:20px; }
+.demo-node-label { color:#c9e1ee; font:8px 'Space Mono',monospace; letter-spacing:.04em; }
+.demo-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+.demo-action { border:1px solid color-mix(in srgb,var(--world-accent,#66dfff) 34%,transparent); background:rgba(8,26,42,.9); color:#bfe3f3; padding:9px 11px; font:8px 'Space Mono',monospace; letter-spacing:.05em; cursor:pointer; }
+.demo-action:hover,.demo-action.active { border-color:var(--world-accent,#66dfff); background:color-mix(in srgb,var(--world-accent,#66dfff) 15%,#061321); color:#fff; }
+.demo-output { min-height:58px; margin-top:13px; padding:12px 13px; border-left:2px solid var(--world-accent,#66dfff); background:rgba(9,24,40,.78); color:#a9c9d9; font:12px 'Rajdhani',sans-serif; line-height:1.6; }
+.demo-output strong { color:#eefaff; font-weight:600; }
+.demo-access-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:20px; }
+.demo-access { min-height:112px; padding:13px 10px; border:1px solid rgba(150,180,210,.19); background:rgba(10,22,39,.88); color:#d8e8f2; text-align:left; cursor:pointer; }
+.demo-access span { display:block; color:var(--world-accent,#66dfff); font:8px 'Space Mono',monospace; }
+.demo-access strong { display:block; margin-top:10px; font:500 13px 'Rajdhani',sans-serif; }
+.demo-access small { display:block; margin-top:6px; color:#7894a8; font:9px 'Rajdhani',sans-serif; }
+.demo-companion { display:grid; justify-items:center; gap:13px; padding:12px; }
+.demo-companion-orb { width:108px; height:108px; border-radius:50%; display:grid; place-items:center; color:#fff; font-size:39px; border:1px solid color-mix(in srgb,var(--world-accent,#66dfff) 65%,white); background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.65),color-mix(in srgb,var(--world-accent,#66dfff) 32%,transparent) 28%,rgba(4,14,28,.92) 72%); box-shadow:0 0 30px color-mix(in srgb,var(--world-accent,#66dfff) 25%,transparent),inset 0 0 25px rgba(255,255,255,.14); animation:guideCorePulse 3s ease-in-out infinite; }
+.demo-companion-status { color:var(--world-accent,#66dfff); font:9px 'Space Mono',monospace; letter-spacing:.15em; }
+.demo-timeline { display:grid; gap:8px; margin-top:20px; }
+.demo-timeline-row { display:grid; grid-template-columns:18px 1fr auto; align-items:center; gap:9px; padding:10px; border:1px solid rgba(135,183,210,.15); background:rgba(9,22,38,.72); color:#9db9c9; font:10px 'Rajdhani',sans-serif; }
+.demo-timeline-row.active { border-color:var(--world-accent,#66dfff); color:#effaff; background:color-mix(in srgb,var(--world-accent,#66dfff) 11%,#081525); }
+.demo-timeline-row .point { width:7px; height:7px; border-radius:50%; background:#536a7b; }
+.demo-timeline-row.active .point { background:var(--world-accent,#66dfff); box-shadow:0 0 12px var(--world-accent,#66dfff); }
+.demo-timeline-row em { color:var(--world-accent,#66dfff); font:8px 'Space Mono',monospace; font-style:normal; }
+.demo-archive { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:18px; }
+.demo-archive button { padding:13px; border:1px solid rgba(135,183,210,.18); background:rgba(9,22,38,.78); color:#d4e7f1; text-align:left; cursor:pointer; }
+.demo-archive button.active { border-color:var(--world-accent,#66dfff); background:color-mix(in srgb,var(--world-accent,#66dfff) 13%,#071321); }
+.demo-archive small { display:block; color:var(--world-accent,#66dfff); font:8px 'Space Mono',monospace; }
+.demo-archive strong { display:block; margin-top:7px; font:500 12px 'Rajdhani',sans-serif; }
+
+@media(max-width:900px) {
+  .deep-layout { grid-template-columns:1fr; }
+  .deep-index { position:relative; top:auto; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .deep-index-kicker { grid-column:1/-1; }
+  .deep-content-grid { grid-template-columns:1fr; }
+  .deep-explanation-panel,.deep-visual-panel { min-height:unset; }
+}
+@media(max-width:600px) {
+  .deep-shell { width:94vw; }
+  .deep-topbar { align-items:flex-start; flex-direction:column; }
+  .deep-topbar-right { width:100%; justify-content:space-between; }
+  .deep-index { grid-template-columns:1fr 1fr; }
+  .deep-title { font-size:25px; }
+  .deep-narrative { font-size:15px; }
+  .demo-pipeline { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .demo-node:nth-child(2)::after { display:none; }
+  .demo-access-grid { grid-template-columns:1fr; }
+  .deep-controls { justify-content:stretch; }
+  .deep-control { flex:1 1 42%; }
+}
+
+
+
+/* ==========================================================
+   V4 — ORBITAL CONVERGENCE FROM THE USER'S MOTION REFERENCE
+   ========================================================== */
+.route-orbit-sequence {
+  position: fixed;
+  inset: 0;
+  z-index: 83;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(27,62,103,.35), transparent 49%),
+    radial-gradient(ellipse at 70% 25%, rgba(71,130,183,.13), transparent 40%),
+    #02050d;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .6s ease, visibility .6s;
+  --orbit-accent: #d8f5ff;
+}
+.route-orbit-sequence.active { opacity: 1; visibility: visible; }
+#routeOrbitCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.route-orbit-readout {
+  position: absolute;
+  top: clamp(22px,5vh,46px);
+  left: 0;
+  right: 0;
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  color: rgba(218,244,255,.72);
+  font: 10px 'Orbitron', Consolas, monospace;
+  letter-spacing: .4em;
+  text-shadow: 0 0 18px rgba(145,218,255,.24);
+  pointer-events: none;
+}
+.route-orbit-readout small {
+  color: color-mix(in srgb,var(--orbit-accent) 72%, white);
+  font: 8px 'Space Mono', Consolas, monospace;
+  letter-spacing: .22em;
+}
+.route-orbit-core-label {
+  position: absolute;
+  bottom: clamp(26px,7vh,58px);
+  color: color-mix(in srgb,var(--orbit-accent) 70%, white);
+  font: 9px 'Space Mono', Consolas, monospace;
+  letter-spacing: .3em;
+  opacity: .72;
+  text-shadow: 0 0 18px var(--orbit-accent);
+  pointer-events: none;
+  animation: orbitLabelPulse 1.8s ease-in-out infinite;
+}
+@keyframes orbitLabelPulse { 50% { opacity: .32; letter-spacing: .42em; } }
+
+/* ==========================================================
+   V4 — IMMERSIVE SPATIAL EXPLANATION ENVIRONMENT
+   The assistant and projected process stages surround the learner.
+   ========================================================== */
+.deep-virtual-space {
+  --virtual-accent: var(--world-accent, #70dfff);
+  position: relative;
+  min-height: clamp(490px, 69vh, 650px);
+  margin: 8px 0 24px;
+  overflow: hidden;
+  isolation: isolate;
+  perspective: 1500px;
+  border: 1px solid color-mix(in srgb,var(--virtual-accent) 32%, transparent);
+  background:
+    radial-gradient(ellipse at 50% 54%, color-mix(in srgb,var(--virtual-accent) 16%, transparent), transparent 36%),
+    radial-gradient(ellipse at 50% 100%, rgba(10,39,64,.62), transparent 62%),
+    linear-gradient(145deg, rgba(4,13,27,.98), rgba(3,8,19,.98));
+  box-shadow: inset 0 0 100px rgba(0,0,0,.45), 0 26px 80px rgba(0,0,0,.25);
+}
+.deep-virtual-space::before,
+.deep-virtual-space::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.deep-virtual-space::before {
+  opacity: .18;
+  background-image:
+    radial-gradient(circle,rgba(224,246,255,.9) 0 1px,transparent 1.7px),
+    radial-gradient(circle, color-mix(in srgb,var(--virtual-accent) 78%, white) 0 1px,transparent 1.8px);
+  background-size: 81px 73px, 127px 119px;
+  background-position: 12px 8px, 47px 31px;
+  animation: virtualStarDrift 26s linear infinite;
+}
+.deep-virtual-space::after {
+  background: linear-gradient(180deg, rgba(1,6,16,.1), transparent 42%, rgba(1,5,13,.38));
+}
+@keyframes virtualStarDrift { to { background-position: 120px 180px, -80px 140px; } }
+.virtual-space-atmosphere {
+  position: absolute;
+  z-index: -1;
+  inset: 4% 9% 3%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, color-mix(in srgb,var(--virtual-accent) 13%, transparent), transparent 70%);
+  filter: blur(25px);
+  animation: virtualAtmosphere 8s ease-in-out infinite alternate;
+}
+@keyframes virtualAtmosphere { to { transform: scale(1.13) translateY(-10px); opacity: .62; } }
+.virtual-space-grid {
+  position: absolute;
+  z-index: -1;
+  left: -15%; right: -15%; bottom: -39%; height: 78%;
+  transform: perspective(520px) rotateX(69deg);
+  transform-origin: top center;
+  opacity: .2;
+  background-image:
+    linear-gradient(color-mix(in srgb,var(--virtual-accent) 54%,transparent) 1px,transparent 1px),
+    linear-gradient(90deg,color-mix(in srgb,var(--virtual-accent) 43%,transparent) 1px,transparent 1px);
+  background-size: 100% 42px, 66px 100%;
+  mask-image: linear-gradient(transparent,black 25%,transparent 92%);
+  animation: virtualGridFlow 3.8s linear infinite;
+}
+@keyframes virtualGridFlow { to { background-position: 0 84px,0 0; } }
+.virtual-space-heading {
+  position: absolute;
+  top: 22px;
+  left: 25px;
+  right: 25px;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+.virtual-space-heading span {
+  color: color-mix(in srgb,var(--virtual-accent) 70%,white);
+  font: 8px 'Space Mono', Consolas, monospace;
+  letter-spacing: .2em;
+}
+.virtual-space-heading strong {
+  color: rgba(238,249,255,.86);
+  font: 500 clamp(12px,1.2vw,15px) var(--world-font,'Orbitron',sans-serif);
+  letter-spacing: .16em;
+}
+.virtual-orbit {
+  position: absolute;
+  left: 50%; top: 53%;
+  width: min(69%,850px);
+  height: 52%;
+  border: 1px solid color-mix(in srgb,var(--virtual-accent) 22%,transparent);
+  border-radius: 50%;
+  transform: translate(-50%,-50%) rotateX(68deg) rotateZ(-18deg);
+  box-shadow: 0 0 28px color-mix(in srgb,var(--virtual-accent) 8%,transparent), inset 0 0 28px color-mix(in srgb,var(--virtual-accent) 7%,transparent);
+  pointer-events: none;
+}
+.virtual-orbit i {
+  position: absolute;
+  top: 50%; left: -5px;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #f3fdff;
+  box-shadow: 0 0 8px 3px var(--virtual-accent), 0 0 24px var(--virtual-accent);
+}
+.virtual-orbit.orbit-a { animation: virtualOrbitSpin 18s linear infinite; }
+.virtual-orbit.orbit-b { width: min(54%,680px); height: 68%; transform: translate(-50%,-50%) rotateX(66deg) rotateZ(63deg); animation: virtualOrbitSpin 24s linear infinite reverse; border-color: rgba(226,246,255,.18); }
+.virtual-orbit.orbit-c { width: min(79%,980px); height: 36%; transform: translate(-50%,-50%) rotateX(72deg) rotateZ(28deg); animation: virtualOrbitSpin 30s linear infinite; border-color: color-mix(in srgb,var(--virtual-accent) 15%,transparent); }
+.virtual-orbit.orbit-b i { width: 5px; height: 5px; background: var(--virtual-accent); }
+.virtual-orbit.orbit-c i { width: 4px; height: 4px; opacity: .7; }
+@keyframes virtualOrbitSpin { to { rotate: 360deg; } }
+.virtual-connection-map {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%; height: 100%;
+  overflow: visible;
+  opacity: .54;
+  pointer-events: none;
+}
+.virtual-link-path { stroke-dasharray: 4 12; animation: virtualLinkFlow 5s linear infinite; }
+.virtual-link-path.path-two { animation-duration: 7s; animation-direction: reverse; opacity: .62; }
+@keyframes virtualLinkFlow { to { stroke-dashoffset: -120; } }
+.virtual-stage-cards { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.virtual-stage-card {
+  position: absolute;
+  width: clamp(205px,25%,315px);
+  min-height: 182px;
+  padding: 14px 15px 13px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb,var(--virtual-accent) 37%,transparent);
+  background: linear-gradient(145deg,rgba(10,29,48,.88),rgba(3,11,23,.77));
+  box-shadow: 0 16px 45px rgba(0,0,0,.28), inset 0 0 28px color-mix(in srgb,var(--virtual-accent) 7%,transparent);
+  backdrop-filter: blur(12px);
+  pointer-events: auto;
+  text-align: left;
+  color: #e8f6ff;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: border-color .35s ease, box-shadow .35s ease, opacity .5s ease, transform .5s ease;
+  animation: virtualCardFloat 7s ease-in-out infinite;
+}
+.virtual-stage-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .22;
+  background: linear-gradient(115deg,transparent 22%,rgba(255,255,255,.12) 50%,transparent 72%);
+  transform: translateX(-120%);
+  animation: virtualCardSweep 7s ease-in-out infinite;
+}
+.virtual-stage-card:hover,
+.virtual-stage-card.phase-active {
+  z-index: 6;
+  border-color: color-mix(in srgb,var(--virtual-accent) 90%,white);
+  box-shadow: 0 0 32px color-mix(in srgb,var(--virtual-accent) 20%,transparent), 0 24px 65px rgba(0,0,0,.36), inset 0 0 30px color-mix(in srgb,var(--virtual-accent) 13%,transparent);
+  transform: translateY(-8px) translateZ(34px) scale(1.045);
+}
+.virtual-stage-card.phase-muted { opacity: .55; filter: saturate(.66); }
+.virtual-stage-card.stage-one { left: 3.5%; top: 28%; transform: rotateY(10deg) rotateX(2deg); }
+.virtual-stage-card.stage-two { right: 3.5%; top: 25%; transform: rotateY(-10deg) rotateX(2deg); animation-delay: -2s; }
+.virtual-stage-card.stage-three { left: 36.5%; bottom: 5%; width: 27%; min-height: 158px; transform: rotateX(-4deg); animation-delay: -4s; }
+@keyframes virtualCardFloat { 0%,100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+@keyframes virtualCardSweep { 0%,45% { transform: translateX(-120%); } 72%,100% { transform: translateX(120%); } }
+.virtual-card-index {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  color: color-mix(in srgb,var(--virtual-accent) 78%,white);
+  font: 8px 'Space Mono', Consolas, monospace;
+  letter-spacing: .13em;
+}
+.virtual-card-index i { width: 6px; height: 6px; border-radius: 50%; background: var(--virtual-accent); box-shadow: 0 0 10px var(--virtual-accent); }
+.virtual-card-title {
+  display: block;
+  margin-top: 10px;
+  color: #f0faff;
+  font: 500 11px var(--world-font,'Orbitron',sans-serif);
+  letter-spacing: .085em;
+}
+.virtual-card-description {
+  display: block;
+  margin-top: 8px;
+  color: rgba(194,218,232,.78);
+  font: 500 12px 'Rajdhani',sans-serif;
+  line-height: 1.45;
+}
+.virtual-art {
+  position: relative;
+  height: 46px;
+  margin: 9px 0 2px;
+  overflow: hidden;
+  border: 1px solid rgba(151,207,232,.12);
+  background: radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--virtual-accent) 12%,transparent),transparent 70%);
+}
+.virtual-art::before,
+.virtual-art::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  border: 1px solid color-mix(in srgb,var(--virtual-accent) 43%,transparent);
+  border-radius: 50%;
+  transform: translate(-50%,-50%) rotateX(65deg);
+}
+.virtual-art::before { width: 80px; height: 32px; animation: virtualArtOrbit 8s linear infinite; }
+.virtual-art::after { width: 52px; height: 24px; animation: virtualArtOrbit 6s linear infinite reverse; border-color: rgba(229,248,255,.32); }
+@keyframes virtualArtOrbit { to { rotate: 360deg; } }
+.virtual-art-core {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #f5fdff;
+  transform: translate(-50%,-50%);
+  box-shadow: 0 0 8px 3px var(--virtual-accent), 0 0 20px 5px color-mix(in srgb,var(--virtual-accent) 72%,transparent);
+  animation: virtualCoreBeat 2.1s ease-in-out infinite;
+}
+.virtual-art-node {
+  position: absolute;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--virtual-accent);
+  box-shadow: 0 0 10px var(--virtual-accent);
+}
+.virtual-art-node.n1 { left: 18%; top: 20%; }
+.virtual-art-node.n2 { right: 18%; top: 63%; animation: virtualNodeBlink 1.7s infinite .4s; }
+.virtual-art-node.n3 { left: 32%; bottom: 9%; animation: virtualNodeBlink 1.7s infinite .8s; }
+@keyframes virtualCoreBeat { 50% { transform: translate(-50%,-50%) scale(1.6); opacity: .68; } }
+@keyframes virtualNodeBlink { 50% { opacity: .25; transform: scale(.6); } }
+.virtual-card-hint { display: block; margin-top: 9px; color: var(--virtual-accent); font: 7px 'Space Mono',monospace; letter-spacing: .13em; opacity: .78; }
+.virtual-assistant {
+  position: absolute;
+  z-index: 7;
+  left: 50%;
+  top: 49%;
+  width: min(275px,34%);
+  transform: translate(-50%,-50%);
+  border: 1px solid color-mix(in srgb,var(--virtual-accent) 52%,transparent);
+  background: linear-gradient(145deg,rgba(4,15,29,.95),rgba(7,23,40,.89));
+  box-shadow: 0 0 40px color-mix(in srgb,var(--virtual-accent) 15%,transparent), 0 20px 60px rgba(0,0,0,.38);
+  backdrop-filter: blur(18px);
+  touch-action: none;
+  user-select: none;
+}
+.virtual-assistant.dragging { transition: none !important; cursor: grabbing; box-shadow: 0 0 45px color-mix(in srgb,var(--virtual-accent) 25%,transparent), 0 25px 72px rgba(0,0,0,.46); }
+.virtual-assistant-handle {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb,var(--virtual-accent) 24%,transparent);
+  background: color-mix(in srgb,var(--virtual-accent) 8%,transparent);
+  color: color-mix(in srgb,var(--virtual-accent) 78%,white);
+  font: 7px 'Space Mono',monospace;
+  letter-spacing: .11em;
+  cursor: grab;
+  touch-action: none;
+}
+.virtual-assistant-handle:active { cursor: grabbing; }
+.virtual-drag-state { color: rgba(218,237,247,.48); }
+.virtual-assistant-body { display: grid; grid-template-columns: 65px 1fr; align-items: center; gap: 10px; padding: 12px; }
+.virtual-assistant-emblem { position: relative; width: 64px; height: 64px; display: grid; place-items: center; }
+.virtual-emblem-ring { position: absolute; width: 52px; height: 52px; border: 1px solid color-mix(in srgb,var(--virtual-accent) 65%,white); border-radius: 50%; animation: virtualEmblemSpin 8s linear infinite; }
+.virtual-emblem-ring.ring-two { width: 62px; height: 28px; transform: rotate(58deg); animation-direction: reverse; border-color: rgba(229,248,255,.46); }
+.virtual-emblem-ring.ring-three { width: 62px; height: 28px; transform: rotate(-58deg); border-color: color-mix(in srgb,var(--virtual-accent) 55%,white); animation-duration: 11s; }
+.virtual-emblem-core { color: #fff; font-size: 25px; text-shadow: 0 0 10px #fff,0 0 24px var(--virtual-accent); animation: guideCorePulse 2.4s ease-in-out infinite; }
+@keyframes virtualEmblemSpin { to { rotate: 360deg; } }
+.virtual-assistant-name { color: var(--virtual-accent); font: 8px 'Orbitron',sans-serif; letter-spacing: .12em; }
+.virtual-assistant-copy p { min-height: 4em; margin: 7px 0 0; color: #e3f2fa; font: 500 12px 'Rajdhani',sans-serif; line-height: 1.5; }
+.virtual-assistant-copy p.typing::after { content: "▌"; color: var(--virtual-accent); animation: worldTypeCursor .72s steps(2,end) infinite; }
+.virtual-assistant-footer { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:7px 10px; border-top:1px solid rgba(142,191,215,.12); color:rgba(180,208,225,.55); font:7px 'Space Mono',monospace; letter-spacing:.07em; }
+.virtual-assistant-footer span { display:flex; align-items:center; gap:6px; }
+.virtual-assistant-footer i { width:5px; height:5px; border-radius:50%; background:var(--virtual-accent); box-shadow:0 0 8px var(--virtual-accent); }
+.virtual-assistant-footer button { padding:4px 6px; border:1px solid rgba(156,199,220,.18); background:transparent; color:#9bbaca; font:7px 'Space Mono',monospace; cursor:pointer; }
+.virtual-assistant-footer button:hover { border-color:var(--virtual-accent); color:#fff; }
+.virtual-space-bottomline {
+  position: absolute;
+  z-index: 9;
+  left: 22px; right: 22px; bottom: 15px;
+  display:flex; justify-content:space-between; align-items:center; gap:12px;
+  color:rgba(165,197,215,.54);
+  font:7px 'Space Mono',monospace;
+  letter-spacing:.11em;
+  pointer-events:none;
+}
+.virtual-space-bottomline button {
+  pointer-events:auto;
+  padding:8px 10px;
+  border:1px solid color-mix(in srgb,var(--virtual-accent) 42%,transparent);
+  background:rgba(5,18,32,.7);
+  color:color-mix(in srgb,var(--virtual-accent) 82%,white);
+  font:7px 'Space Mono',monospace;
+  letter-spacing:.1em;
+  cursor:pointer;
+}
+.virtual-space-bottomline button:hover { background:color-mix(in srgb,var(--virtual-accent) 15%,#061321); }
+.deep-content-grid { scroll-margin-top: 24px; }
+.deep-visual-panel { position: relative; }
+.deep-demo-mount { perspective: 1000px; }
+.demo-stage { box-shadow: 0 0 35px color-mix(in srgb,var(--world-accent,#66dfff) 8%,transparent); }
+.demo-pipeline .demo-node.active,
+.demo-access.active { transform: translateY(-3px) translateZ(12px); }
+
+/* The ordinary guide can be repositioned too, not just the deep-space guide. */
+.world-guide { touch-action: none; }
+.guide-panel-top { cursor: grab; touch-action: none; }
+.guide-panel-top:active { cursor: grabbing; }
+.guide-presence { cursor: grab; touch-action: none; }
+.guide-presence:active { cursor: grabbing; }
+.guide-drag-hint { color: rgba(190,218,232,.42); font: 7px Consolas,monospace; letter-spacing: .08em; white-space: nowrap; }
+.world-guide.dragging { transition: none !important; cursor: grabbing; }
+
+@media(max-width:800px) {
+  .deep-virtual-space { min-height: 690px; }
+  .virtual-stage-card { width: 42%; min-height: 170px; }
+  .virtual-stage-card.stage-one { left: 3%; top: 20%; }
+  .virtual-stage-card.stage-two { right: 3%; top: 20%; }
+  .virtual-stage-card.stage-three { left: 29%; bottom: 7%; width: 42%; }
+  .virtual-assistant { top: 58%; width: min(300px,58%); }
+  .virtual-space-grid { bottom: -25%; }
+}
+@media(max-width:560px) {
+  .deep-virtual-space { min-height: 810px; }
+  .virtual-space-heading { left: 14px; right: 14px; top: 16px; }
+  .virtual-stage-card { width: 46%; min-height: 165px; padding: 10px; }
+  .virtual-stage-card.stage-one { left: 2%; top: 17%; }
+  .virtual-stage-card.stage-two { right: 2%; top: 17%; }
+  .virtual-stage-card.stage-three { left: 27%; bottom: 8%; width: 46%; }
+  .virtual-card-title { font-size: 9px; }
+  .virtual-card-description { font-size: 11px; }
+  .virtual-art { height: 35px; }
+  .virtual-assistant { top: 57%; width: min(280px,72%); }
+  .virtual-space-bottomline { left: 10px; right: 10px; bottom: 9px; font-size: 6px; }
+  .virtual-space-bottomline span { max-width: 42%; line-height: 1.6; }
+  .virtual-space-bottomline button { font-size: 6px; padding: 7px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .virtual-orbit,.virtual-art::before,.virtual-art::after,.virtual-stage-card,
+  .virtual-art-core,.virtual-art-node,.virtual-emblem-ring,.virtual-emblem-core,
+  .virtual-grid,.virtual-space-atmosphere,.virtual-link-path { animation: none !important; }
+}
+
+
+/* V4.1 — PROCESS ILLUSTRATIONS: each floating projection visualizes its own workflow. */
+.virtual-art {
+  height: 78px;
+  margin-top: 10px;
+  border-color: color-mix(in srgb,var(--virtual-accent) 24%,transparent);
+  background:
+    radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--virtual-accent) 12%,transparent),transparent 70%),
+    linear-gradient(90deg,rgba(4,14,27,.2),rgba(19,43,63,.25),rgba(4,14,27,.2));
+}
+.virtual-illustration { display:block; width:100%; height:100%; overflow:visible; color:var(--virtual-accent); }
+.virtual-illustration .track { fill:none; stroke:currentColor; stroke-width:1.2; stroke-opacity:.42; stroke-dasharray:4 5; }
+.virtual-illustration .solid-track { fill:none; stroke:currentColor; stroke-width:1.35; stroke-opacity:.65; }
+.virtual-illustration .glass-box { fill:rgba(12,34,55,.58); stroke:currentColor; stroke-opacity:.56; stroke-width:1; }
+.virtual-illustration .soft-box { fill:rgba(137,211,244,.07); stroke:currentColor; stroke-opacity:.28; stroke-width:.8; }
+.virtual-illustration .bright-node { fill:#f5fdff; stroke:currentColor; stroke-width:1.3; filter:drop-shadow(0 0 5px currentColor); }
+.virtual-illustration .accent-node { fill:currentColor; filter:drop-shadow(0 0 5px currentColor); }
+.virtual-illustration .svg-word { fill:rgba(226,244,253,.74); font:7px Consolas,monospace; letter-spacing:1px; }
+.virtual-illustration .pulse-ring { fill:none; stroke:currentColor; stroke-width:1; stroke-opacity:.62; transform-box:fill-box; transform-origin:center; animation:svgPulse 2.4s ease-out infinite; }
+.virtual-illustration .packet { fill:#fff; filter:drop-shadow(0 0 5px currentColor); }
+.virtual-illustration .dash-flow { stroke-dasharray:6 7; animation:svgDashFlow 1.8s linear infinite; }
+.virtual-illustration .spin-layer { transform-box:fill-box; transform-origin:center; animation:svgSpin 8s linear infinite; }
+.virtual-illustration .slow-spin { transform-box:fill-box; transform-origin:center; animation:svgSpin 13s linear infinite reverse; }
+.virtual-illustration .scan-bar { animation:svgScan 2.6s ease-in-out infinite; }
+@keyframes svgPulse { 0%{opacity:.65;transform:scale(.65)} 100%{opacity:0;transform:scale(1.75)} }
+@keyframes svgDashFlow { to { stroke-dashoffset:-52; } }
+@keyframes svgSpin { to { transform:rotate(360deg); } }
+@keyframes svgScan { 0%,100%{transform:translateY(0);opacity:.35} 50%{transform:translateY(32px);opacity:1} }
+.virtual-stage-card.stage-one .virtual-art { transform:perspective(500px) rotateY(7deg); }
+.virtual-stage-card.stage-two .virtual-art { transform:perspective(500px) rotateY(-7deg); }
+.virtual-stage-card.stage-three .virtual-art { transform:perspective(500px) rotateX(4deg); }
+@media(max-width:560px) { .virtual-art { height:60px; } }
+
 </style>
 </head>
 <body>
@@ -738,6 +2096,213 @@ html.signal-panic #scene canvas {
         <button class="replay-button" id="replayButton">REPLAY ENTRY SEQUENCE ↺</button>
       </footer>
     </main>
+  </div>
+</section>
+
+
+<!-- NEXUS WORLD EXPLORATION: invitation, transit, destination and guide -->
+<section class="world-invite" id="worldInvite" role="dialog" aria-modal="true" aria-labelledby="inviteHeading" aria-describedby="inviteQuestion" hidden>
+  <div class="world-invite-backdrop"></div>
+  <div class="invite-content">
+    <div class="invite-kicker">NEXUS / WORLD ACCESS PROTOCOL</div>
+    <h2 class="invite-title" id="inviteHeading"></h2>
+    <p class="invite-question" id="inviteQuestion"></p>
+
+    <div class="crystal-stage" id="crystalStage">
+      <span class="crystal-orbit"></span>
+      <span class="crystal-orbit orbit-two"></span>
+      <span class="crystal-orbit orbit-three"></span>
+      <button class="crystal-enter" id="crystalEnter" type="button" aria-label="Touch the NEXUS crystal to enter this world">
+        <canvas id="crystalCanvas" aria-hidden="true"></canvas>
+      </button>
+      <div class="crystal-caption">TOUCH THE CRYSTAL TO EXPLORE</div>
+    </div>
+
+    <button class="invite-dismiss" id="inviteDismiss" type="button">RETURN TO SYSTEM SELECTION</button>
+  </div>
+</section>
+
+
+<!-- ORBITAL CONVERGENCE: luminous paths gather into a NEXUS core -->
+<section class="route-orbit-sequence" id="routeOrbitSequence" aria-label="NEXUS route convergence" hidden>
+  <canvas id="routeOrbitCanvas" aria-hidden="true"></canvas>
+  <div class="route-orbit-readout">
+    <span>N E X U S</span>
+    <small id="routeOrbitLabel">ROUTE CONVERGENCE / NODE SYNCHRONIZATION</small>
+  </div>
+  <div class="route-orbit-core-label" id="routeOrbitCoreLabel">SYNCHRONIZING DESTINATION</div>
+</section>
+
+<section class="world-travel" id="worldTravelScreen" aria-label="Travelling into a NEXUS world" hidden>
+  <div class="travel-readout" id="travelReadout">NEXUS / DIMENSIONAL TRANSIT</div>
+  <div class="travel-title" id="travelTitle"></div>
+  <div class="travel-portal" aria-hidden="true">
+    <div class="travel-speed-lines"></div>
+    <div class="travel-frame"></div>
+    <div class="travel-frame"></div>
+    <div class="travel-frame"></div>
+    <div class="travel-frame"></div>
+    <div class="travel-frame"></div>
+    <div class="travel-frame"></div>
+    <div class="route-geometry" aria-hidden="true">
+      <span class="route-arch arch-one"></span>
+      <span class="route-arch arch-two"></span>
+      <span class="route-arch arch-three"></span>
+      <span class="route-core"></span>
+      <span class="route-drift"></span>
+    </div>
+  </div>
+</section>
+
+<section class="world-experience" id="worldExperience" aria-label="NEXUS system world" hidden>
+  <div class="world-atmosphere"></div>
+  <div class="world-shell">
+    <header class="world-topbar">
+      <div class="world-topbar-brand">N E X U S <span style="opacity:.48">/</span> WORLD INTERFACE</div>
+      <div class="world-topbar-status" id="worldStatus">SYSTEM PREVIEW / DESIGN PHASE</div>
+    </header>
+
+    <main>
+      <section class="world-hero">
+        <div class="world-eyebrow" id="worldEyebrow"></div>
+        <h1 class="world-title" id="worldTitle"></h1>
+        <p class="world-lead" id="worldLead"></p>
+      </section>
+
+      <div class="world-section-label" id="worldSectionLabel">SYSTEM ARCHITECTURE / EXPLORE THE LAYERS</div>
+      <section class="world-modules" id="worldModules" aria-label="World features"></section>
+    </main>
+
+    <footer class="world-footer">
+      <span class="world-footer-note">NEXUS / INTERACTIVE DESIGN PREVIEW — SYSTEMS ARE IN DEVELOPMENT</span>
+      <button class="world-return-button" id="worldReturn" type="button">← RETURN TO NEXUS GATEWAY</button>
+    </footer>
+  </div>
+
+  <aside class="world-guide" id="worldGuide" aria-label="NEXUS guide" hidden>
+    <div class="guide-presence" aria-hidden="true">
+      <span class="guide-halo"></span>
+      <span class="guide-halo two"></span>
+      <span class="guide-halo three"></span>
+      <span class="guide-core">✦</span>
+      <span class="guide-presence-label">NEXUS GUIDE</span>
+    </div>
+    <div class="guide-panel">
+      <div class="guide-panel-top" title="Drag this header or the guide emblem to move the assistant">
+        <span id="guideName">NEXUS GUIDE / WELCOME</span>
+        <span class="guide-panel-state" id="guideStepState">INTRODUCTION</span>
+        <span class="guide-drag-hint">⠿ MOVE</span>
+      </div>
+      <p class="guide-message" id="guideMessage" aria-live="polite"></p>
+      <div class="guide-controls">
+        <button class="guide-control" id="guideVoice" type="button">VOICE: ON</button>
+        <button class="guide-control" id="guideReplay" type="button">REPLAY VOICE</button>
+        <button class="guide-control deep-entry" id="guideDeep" type="button">EXPLORE DEEPER ✦</button>
+        <button class="guide-control primary" id="guideNext" type="button">CONTINUE →</button>
+      </div>
+    </div>
+  </aside>
+  <button class="world-guide-reopen" id="guideReopen" type="button" hidden>OPEN NEXUS GUIDE</button>
+</section>
+
+<!-- DEEP EXPLORATION: detailed explanations + interactive concept models -->
+<section class="deep-exploration" id="deepExploration" role="dialog" aria-modal="true" aria-labelledby="deepTitle" hidden>
+  <div class="deep-backdrop"></div>
+  <div class="deep-shell">
+    <header class="deep-topbar">
+      <div class="deep-brand">N E X U S <span>/</span> KNOWLEDGE DIVE</div>
+      <div class="deep-topbar-right">
+        <span id="deepWorldStatus">SYSTEM WORLD / GUIDED EXPLORATION</span>
+        <button class="deep-close" id="deepClose" type="button">EXIT DEEP EXPLORATION ×</button>
+      </div>
+    </header>
+    <div class="deep-layout">
+      <nav class="deep-index" id="deepIndex" aria-label="Explore system layers">
+        <div class="deep-index-kicker">WORLD MAP / LAYERS</div>
+      </nav>
+      <main class="deep-main">
+        <div class="deep-heading-block">
+          <div class="deep-eyebrow" id="deepEyebrow">DEEP SYSTEM EXPLORATION</div>
+          <h1 class="deep-title" id="deepTitle"></h1>
+          <p class="deep-subtitle" id="deepSubtitle"></p>
+        </div>
+
+        <section class="deep-virtual-space" id="deepVirtualSpace" aria-label="Immersive virtual system explanation">
+          <div class="virtual-space-atmosphere"></div>
+          <div class="virtual-space-grid"></div>
+          <div class="virtual-orbit orbit-a"><i></i></div>
+          <div class="virtual-orbit orbit-b"><i></i></div>
+          <div class="virtual-orbit orbit-c"><i></i></div>
+          <div class="virtual-space-heading">
+            <span>IMMERSIVE SYSTEM MODEL / SPATIAL PRESENTATION</span>
+            <strong id="virtualSceneTitle">SYSTEM PROCESS FIELD</strong>
+          </div>
+          <svg class="virtual-connection-map" viewBox="0 0 1200 560" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="virtualLinkGradient" x1="0" x2="1">
+                <stop offset="0" stop-color="var(--world-accent)" stop-opacity="0"/>
+                <stop offset=".5" stop-color="var(--world-accent)" stop-opacity=".75"/>
+                <stop offset="1" stop-color="var(--world-accent)" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M190 240 C340 160 425 170 560 280 S870 390 1010 235" stroke="url(#virtualLinkGradient)" stroke-width="1.5" fill="none" stroke-dasharray="5 12" class="virtual-link-path"/>
+            <path d="M600 110 C490 195 480 325 600 430" stroke="url(#virtualLinkGradient)" stroke-width="1" fill="none" stroke-dasharray="3 10" class="virtual-link-path path-two"/>
+          </svg>
+          <div class="virtual-stage-cards" id="virtualStageCards"></div>
+          <aside class="virtual-assistant" id="virtualAssistant" aria-label="Movable NEXUS virtual guide">
+            <button class="virtual-assistant-handle" id="virtualAssistantHandle" type="button" aria-label="Drag to move the NEXUS guide" title="Drag to move the NEXUS guide">
+              <span>⠿ &nbsp; NEXUS GUIDE / MOVE</span><span class="virtual-drag-state">DRAG</span>
+            </button>
+            <div class="virtual-assistant-body">
+              <div class="virtual-assistant-emblem" aria-hidden="true">
+                <span class="virtual-emblem-ring ring-one"></span>
+                <span class="virtual-emblem-ring ring-two"></span>
+                <span class="virtual-emblem-ring ring-three"></span>
+                <span class="virtual-emblem-core">✦</span>
+              </div>
+              <div class="virtual-assistant-copy">
+                <div class="virtual-assistant-name">NEXUS / SPATIAL GUIDE</div>
+                <p id="virtualAssistantMessage" aria-live="polite">Welcome. Choose a projection around me to explore this system.</p>
+              </div>
+            </div>
+            <div class="virtual-assistant-footer">
+              <span><i></i> VOICE + VISUAL GUIDE</span>
+              <button type="button" id="virtualAssistantReset">CENTER GUIDE</button>
+            </div>
+          </aside>
+          <div class="virtual-space-bottomline">
+            <span id="virtualSceneStatus">THREE-DIMENSIONAL PROCESS FIELD / INTERACTIVE</span>
+            <button type="button" id="virtualWorkbenchJump">OPEN PRACTICAL WORKBENCH ↓</button>
+          </div>
+        </section>
+
+        <div class="deep-content-grid">
+          <article class="deep-explanation-panel">
+            <div class="deep-panel-kicker">GUIDED EXPLANATION / WHY IT MATTERS</div>
+            <div class="deep-narrative" id="deepNarrative" aria-live="polite"></div>
+            <div class="deep-narrative-foot">
+              <span class="deep-live-dot"></span>
+              <span>TEXT REVEALS WITH THE GUIDE'S NARRATION</span>
+            </div>
+          </article>
+          <section class="deep-visual-panel" aria-label="Interactive virtual system model">
+            <div class="deep-panel-kicker">VIRTUAL DISPLAY / INTERACTIVE CONCEPT MODEL</div>
+            <h2 class="deep-visual-title" id="deepVisualTitle">SYSTEM MODEL</h2>
+            <div class="deep-demo-mount" id="deepDemoMount"></div>
+            <p class="deep-visual-caption" id="deepVisualCaption"></p>
+          </section>
+        </div>
+        <footer class="deep-footer">
+          <div class="deep-disclaimer">CONCEPT SIMULATION — NOT CONNECTED TO REAL FILES, APPS OR OPERATING-SYSTEM CONTROLS.</div>
+          <div class="deep-controls">
+            <button class="deep-control" id="deepPrevious" type="button">← PREVIOUS LAYER</button>
+            <button class="deep-control" id="deepVoice" type="button">VOICE: ON</button>
+            <button class="deep-control" id="deepReplay" type="button">REPLAY EXPLANATION</button>
+            <button class="deep-control primary" id="deepNext" type="button">NEXT LAYER →</button>
+          </div>
+        </footer>
+      </main>
+    </div>
   </div>
 </section>
 
@@ -1184,6 +2749,10 @@ async function beginSignalLoss() {
   // A continuous 4.8-second tunnel: frames expand toward the viewer and floor/ceiling grid streams past.
   stage = "reconnect-speed";
   reconnectSpeed.classList.remove("active");
+  routeOrbitSequence.classList.remove("active");
+  routeOrbitSequence.hidden = true;
+  orbitRunToken++;
+  cancelAnimationFrame(orbitFrame);
   void reconnectSpeed.offsetWidth;
   reconnectSpeed.classList.add("active");
   await sleep(4800);
@@ -1232,6 +2801,1610 @@ window.addEventListener("keydown", event => {
   }
 });
 
+
+
+/* ==========================================================
+   NEXUS WORLD EXPLORATION ENGINE
+========================================================== */
+const worldInvite = $("worldInvite");
+const inviteHeading = $("inviteHeading");
+const inviteQuestion = $("inviteQuestion");
+const crystalStage = $("crystalStage");
+const crystalEnter = $("crystalEnter");
+const crystalCanvas = $("crystalCanvas");
+const inviteDismiss = $("inviteDismiss");
+const worldTravelScreen = $("worldTravelScreen");
+const travelTitle = $("travelTitle");
+const routeOrbitSequence = $("routeOrbitSequence");
+const routeOrbitCanvas = $("routeOrbitCanvas");
+const routeOrbitLabel = $("routeOrbitLabel");
+const routeOrbitCoreLabel = $("routeOrbitCoreLabel");
+const worldExperience = $("worldExperience");
+const worldEyebrow = $("worldEyebrow");
+const worldTitle = $("worldTitle");
+const worldLead = $("worldLead");
+const worldModules = $("worldModules");
+const worldStatus = $("worldStatus");
+const worldSectionLabel = $("worldSectionLabel");
+const worldGuide = $("worldGuide");
+const guideMessage = $("guideMessage");
+const guideName = $("guideName");
+const guideStepState = $("guideStepState");
+const guideVoiceButton = $("guideVoice");
+const guideReplayButton = $("guideReplay");
+const guideNextButton = $("guideNext");
+const guideReopenButton = $("guideReopen");
+const worldReturnButton = $("worldReturn");
+const guideDeepButton = $("guideDeep");
+const deepExploration = $("deepExploration");
+const deepIndex = $("deepIndex");
+const deepWorldStatus = $("deepWorldStatus");
+const deepEyebrow = $("deepEyebrow");
+const deepTitle = $("deepTitle");
+const deepSubtitle = $("deepSubtitle");
+const deepNarrative = $("deepNarrative");
+const deepVisualTitle = $("deepVisualTitle");
+const deepDemoMount = $("deepDemoMount");
+const deepVisualCaption = $("deepVisualCaption");
+const deepCloseButton = $("deepClose");
+const deepPreviousButton = $("deepPrevious");
+const deepNextButton = $("deepNext");
+const deepVoiceButton = $("deepVoice");
+const deepReplayButton = $("deepReplay");
+const deepVirtualSpace = $("deepVirtualSpace");
+const virtualSceneTitle = $("virtualSceneTitle");
+const virtualStageCards = $("virtualStageCards");
+const virtualAssistant = $("virtualAssistant");
+const virtualAssistantHandle = $("virtualAssistantHandle");
+const virtualAssistantMessage = $("virtualAssistantMessage");
+const virtualAssistantReset = $("virtualAssistantReset");
+const virtualWorkbenchJump = $("virtualWorkbenchJump");
+const deepContentGrid = document.querySelector(".deep-content-grid");
+
+let currentSection = "overview";
+let invitationTimer = null;
+let worldJourneyToken = 0;
+let guideRenderToken = 0;
+let activeWorldConfig = null;
+let guideSteps = [];
+let guideStepIndex = 0;
+let guideVoiceEnabled = true;
+let activeDeepIndex = 0;
+let deepRenderToken = 0;
+let activeVirtualPhase = 0;
+let crystalRenderer = null;
+let crystalScene = null;
+let crystalCamera = null;
+let crystalGroup = null;
+let crystalAnimationFrame = 0;
+let crystalAnimationActive = false;
+
+const worldConfig = {
+  intelligence: {
+    title: "INTELLIGENCE CORE",
+    eyebrow: "REASONING / UNDERSTANDING / COORDINATION",
+    accent: "#69DFFF",
+    glow: "rgba(47,164,226,.2)",
+    background: "radial-gradient(ellipse at 50% 15%, #103a55 0%, #071725 46%, #030b15 100%)",
+    font: "'Rajdhani', 'Segoe UI', sans-serif",
+    lead: "The reasoning layer of NEXUS. Explore how requests can be understood, tasks planned and approved tools coordinated.",
+    welcome: "Welcome to the Intelligence Core. This is the reasoning layer of NEXUS. I'll introduce how it is designed to understand requests, plan assigned work and coordinate approved tools. Let's explore it together.",
+    modules: [
+      { title: "REQUEST UNDERSTANDING", description: "Interpreting the user's goal, context and constraints before deciding what work is needed.", guide: "Let's begin with request understanding. NEXUS is designed to interpret what the user is asking for, recognize constraints and clarify uncertainty before planning a task." },
+      { title: "MISSION PLANNING", description: "Breaking an assigned goal into clear steps, dependencies and checkpoints that remain visible to the user.", guide: "Next is mission planning. A larger request can be organized into smaller steps, with dependencies and progress made visible instead of hiding the work." },
+      { title: "TOOL COORDINATION", description: "Selecting only approved tools and resources that fit the task and the user's permission boundaries.", guide: "Tool coordination connects plans with approved tools. The intelligence layer can propose what it needs, but the permission architecture remains in control of access." },
+      { title: "REASONING TRACE", description: "Presenting useful decisions, task status and points that need the user's attention.", guide: "Finally, the reasoning trace gives the user a useful view of decisions, progress and uncertainty. This is a planned interface, not a finished autonomous system." }
+    ]
+  },
+  security: {
+    title: "SECURITY CORE",
+    eyebrow: "AUTHORITY / PROTECTION / TRUST",
+    accent: "#B9A5FF",
+    glow: "rgba(128,91,213,.22)",
+    background: "radial-gradient(ellipse at 50% 12%, #302452 0%, #111025 44%, #070813 100%)",
+    font: "'Cinzel', 'Georgia', serif",
+    lead: "The protective foundation of NEXUS. Explore how user authority, permissions and boundaries are designed to guide every action.",
+    welcome: "Welcome to the Security Core. This is where NEXUS is designed to respect your authority, your resources and your boundaries. I'll guide you through the principles that shape this system. Let's begin.",
+    modules: [
+      { title: "USER AUTHORITY", description: "The user remains the final decision-maker. AI suggestions never become permission by themselves.", guide: "First, user authority. The user remains in control of NEXUS. The system can suggest an action, but it cannot turn that suggestion into permission on its own." },
+      { title: "PERMISSION ARCHITECTURE", description: "Routine approved access, extended project access and sensitive actions that require explicit confirmation.", guide: "Next is the permission architecture. Different tasks need different levels of access. Routine approved resources can be available within set boundaries, while sensitive actions require explicit confirmation." },
+      { title: "RESTRICTED ZONES", description: "User-defined files, folders, drives and applications that NEXUS must not enter.", guide: "Restricted zones define places NEXUS must not access. These boundaries are intended to be enforced independently of the AI reasoning layer." },
+      { title: "VISIBLE ACTIVITY", description: "Assigned tasks, approved resources, progress and permission requests remain visible to the user.", guide: "Finally, visible activity helps the user understand what NEXUS is doing, which approved resources are involved and where a decision is needed. The goal is transparency, not hidden monitoring." }
+    ]
+  },
+  companion: {
+    title: "COMPANION SYSTEM",
+    eyebrow: "PRESENCE / INTERACTION / CONTINUITY",
+    accent: "#D8CCFF",
+    glow: "rgba(171,148,240,.2)",
+    background: "radial-gradient(ellipse at 50% 14%, #393052 0%, #171327 46%, #080712 100%)",
+    font: "Georgia, 'Times New Roman', serif",
+    lead: "A future persistent digital presence designed to make the NEXUS environment feel expressive, helpful and alive.",
+    welcome: "Welcome to the Companion System. This world explores the digital presence that may accompany the NEXUS environment. I'll show you the ideas behind its identity, interaction and presence.",
+    modules: [
+      { title: "DIGITAL IDENTITY", description: "An original visual identity designed to feel at home in the NEXUS environment.", guide: "The first layer is digital identity. The companion will have an original visual language that belongs to NEXUS rather than copying an existing character." },
+      { title: "INTERACTION MODEL", description: "A helpful presence that can shift between active assistance and a quieter, low-distraction state.", guide: "The interaction model is about being helpful without becoming distracting. The companion can take a more active role when invited and remain subtle when the user is focused." },
+      { title: "DESKTOP PRESENCE", description: "A future 3D presence with adaptable placement and user-controlled visibility.", guide: "Desktop presence explores how a 3D companion might appear in the Windows environment, with user-controlled visibility, placement and motion." },
+      { title: "PERSONALIZATION", description: "Configurable voice, appearance, interaction preferences and focus behaviour.", guide: "Personalization gives the user control over how the companion looks, speaks and behaves. These choices should remain adjustable by the user." }
+    ]
+  },
+  operations: {
+    title: "LIVE OPERATIONS",
+    eyebrow: "ACTIVITY / PROGRESS / VISIBILITY",
+    accent: "#6BE8D7",
+    glow: "rgba(54,190,174,.2)",
+    background: "radial-gradient(ellipse at 50% 14%, #12443f 0%, #092522 46%, #04110f 100%)",
+    font: "'Rajdhani', 'Segoe UI', sans-serif",
+    lead: "A planned operations space for seeing assigned work, following progress and reviewing requests that need attention.",
+    welcome: "Welcome to Live Operations. This is the visibility layer of NEXUS. I'll introduce how assigned tasks, progress and approvals are intended to appear in one place.",
+    modules: [
+      { title: "ASSIGNED TASKS", description: "A clear list of work the user has asked NEXUS to perform.", guide: "Assigned tasks show what the user has asked NEXUS to work on. The intention is to make the active assignment clear and easy to review." },
+      { title: "LIVE PROGRESS", description: "Visible milestones and current activity instead of silent background work.", guide: "Live progress makes the current stage visible. The user should be able to understand what is happening without guessing or relying on hidden activity." },
+      { title: "RESOURCE TRACE", description: "A readable record of approved resources used during an assigned task.", guide: "Resource trace is designed to show which approved resources were used for a task, supporting transparency and accountability." },
+      { title: "APPROVAL QUEUE", description: "Requests that need the user's review before a sensitive action can proceed.", guide: "The approval queue brings decisions back to the user whenever an action needs confirmation. NEXUS should wait for that decision instead of proceeding silently." }
+    ]
+  },
+  development: {
+    title: "DEVELOPMENT ARCHIVE",
+    eyebrow: "VISION / ARCHITECTURE / EVOLUTION",
+    accent: "#FF82C4",
+    glow: "rgba(223,69,153,.2)",
+    background: "radial-gradient(ellipse at 50% 14%, #542343 0%, #241126 46%, #0d0712 100%)",
+    font: "'Space Mono', 'Consolas', monospace",
+    lead: "The evolving record of NEXUS: its vision, architecture decisions, experiments and learning milestones.",
+    welcome: "Welcome to the Development Archive. This is where the NEXUS journey is documented. I'll guide you through the vision, architecture and experiments that shape the project.",
+    modules: [
+      { title: "PROJECT VISION", description: "The purpose, guiding principles and experience that NEXUS aims to create.", guide: "The project vision describes why NEXUS exists and the kind of computing experience it aims to explore." },
+      { title: "ARCHITECTURE RECORD", description: "The evolving structure of intelligence, security, desktop presence and supporting systems.", guide: "The architecture record explains how the major systems fit together and which responsibilities belong to each layer." },
+      { title: "TECHNICAL EXPERIMENTS", description: "Prototypes and experiments used to test ideas before they become part of the design.", guide: "Technical experiments are where ideas are tested. A prototype is evidence of exploration, not a claim that the complete system is finished." },
+      { title: "LEARNING MILESTONES", description: "A transparent record of skills developed, decisions made and challenges resolved.", guide: "Learning milestones document the skills and decisions behind the project. They help visitors see how NEXUS is evolving over time." }
+    ]
+  }
+};
+
+async function typeWorldText(element, text, speed = 28, token = worldJourneyToken) {
+  element.textContent = "";
+  element.classList.add("typing");
+  for (const char of text) {
+    if (token !== worldJourneyToken) return false;
+    element.textContent += char;
+    await sleep(speed);
+  }
+  element.classList.remove("typing");
+  return true;
+}
+
+function makeEnvironmentTexture() {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1024;
+  canvas.height = 512;
+  const ctx = canvas.getContext("2d");
+  const base = ctx.createLinearGradient(0, 0, 1024, 512);
+  base.addColorStop(0, "#061221");
+  base.addColorStop(.42, "#163a56");
+  base.addColorStop(.7, "#0a1e37");
+  base.addColorStop(1, "#030915");
+  ctx.fillStyle = base;
+  ctx.fillRect(0, 0, 1024, 512);
+
+  const glows = [
+    [150, 160, 105, "rgba(239,253,255,.98)"],
+    [390, 280, 135, "rgba(93,190,244,.8)"],
+    [655, 155, 110, "rgba(219,247,255,.92)"],
+    [875, 340, 125, "rgba(87,153,220,.75)"]
+  ];
+  for (const [x, y, radius, color] of glows) {
+    const g = ctx.createRadialGradient(x, y, 0, x, y, radius);
+    g.addColorStop(0, color);
+    g.addColorStop(1, "rgba(45,115,170,0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(x-radius, y-radius, radius*2, radius*2);
+  }
+  for (const x of [80, 255, 508, 760, 940]) {
+    const g = ctx.createLinearGradient(x-20, 0, x+24, 0);
+    g.addColorStop(0, "rgba(255,255,255,0)");
+    g.addColorStop(.45, "rgba(229,250,255,.8)");
+    g.addColorStop(1, "rgba(90,190,255,0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(x-24, 0, 48, 512);
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.mapping = THREE.EquirectangularReflectionMapping;
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.needsUpdate = true;
+  return texture;
+}
+
+function addCrystalTriangle(positions, colors, a, b, c, color) {
+  const col = new THREE.Color(color);
+  for (const v of [a, b, c]) {
+    positions.push(v[0], v[1], v[2]);
+    colors.push(col.r, col.g, col.b);
+  }
+}
+
+function buildCrystalGeometry() {
+  const positions = [];
+  const colors = [];
+  const palette = ["#f6fdff", "#a9eaff", "#dff8ff", "#78bddd", "#c7efff", "#ffffff", "#659bc4", "#e9faff"];
+  const count = 16;
+  const outerFront = [];
+  const outerBack = [];
+  const innerFront = [];
+  const innerBack = [];
+
+  for (let i = 0; i < count; i++) {
+    const angle = -Math.PI / 2 + i * Math.PI * 2 / count;
+    const longPoint = i % 2 === 0;
+    const radius = longPoint ? 2.02 : .64;
+    const x = Math.cos(angle) * radius;
+    const y = Math.sin(angle) * radius;
+    outerFront.push([x, y, longPoint ? .025 : -.035]);
+    outerBack.push([x, y, longPoint ? -.045 : .015]);
+    innerFront.push([Math.cos(angle) * radius * .43, Math.sin(angle) * radius * .43, .34 + (longPoint ? .04 : 0)]);
+    innerBack.push([Math.cos(angle) * radius * .43, Math.sin(angle) * radius * .43, -.34 - (longPoint ? .025 : 0)]);
+  }
+
+  const frontTip = [0, 0, .66];
+  const backTip = [0, 0, -.61];
+  for (let i = 0; i < count; i++) {
+    const next = (i + 1) % count;
+    const c1 = palette[(i + 1) % palette.length];
+    const c2 = palette[(i + 3) % palette.length];
+    addCrystalTriangle(positions, colors, frontTip, innerFront[i], innerFront[next], c1);
+    addCrystalTriangle(positions, colors, innerFront[i], outerFront[i], outerFront[next], c2);
+    addCrystalTriangle(positions, colors, innerFront[i], outerFront[next], innerFront[next], palette[(i + 5) % palette.length]);
+
+    addCrystalTriangle(positions, colors, backTip, innerBack[next], innerBack[i], palette[(i + 2) % palette.length]);
+    addCrystalTriangle(positions, colors, innerBack[i], outerBack[next], outerBack[i], palette[(i + 4) % palette.length]);
+    addCrystalTriangle(positions, colors, innerBack[i], innerBack[next], outerBack[next], palette[(i + 6) % palette.length]);
+
+    addCrystalTriangle(positions, colors, outerFront[i], outerBack[i], outerBack[next], palette[(i + 1) % palette.length]);
+    addCrystalTriangle(positions, colors, outerFront[i], outerBack[next], outerFront[next], palette[(i + 3) % palette.length]);
+  }
+
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
+function initializeCrystalRenderer() {
+  if (crystalRenderer) return true;
+  try {
+    crystalRenderer = new THREE.WebGLRenderer({
+      canvas: crystalCanvas,
+      alpha: true,
+      antialias: true,
+      powerPreference: "high-performance"
+    });
+    crystalRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.8));
+    crystalRenderer.setSize(260, 260, false);
+    crystalRenderer.outputColorSpace = THREE.SRGBColorSpace;
+    crystalRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+    crystalRenderer.toneMappingExposure = 1.42;
+    crystalRenderer.setClearColor(0x000000, 0);
+
+    crystalScene = new THREE.Scene();
+    crystalScene.environment = makeEnvironmentTexture();
+    crystalScene.environmentIntensity = 1.65;
+    crystalCamera = new THREE.PerspectiveCamera(31, 1, .1, 30);
+    crystalCamera.position.set(0, 0, 7.1);
+    crystalCamera.lookAt(0, 0, 0);
+
+    crystalScene.add(new THREE.HemisphereLight("#e8faff", "#23486b", 2.3));
+    const key = new THREE.DirectionalLight("#ffffff", 5.3);
+    key.position.set(-3.5, 4.8, 6);
+    crystalScene.add(key);
+    const coolFill = new THREE.PointLight("#70ccff", 42, 18);
+    coolFill.position.set(3.6, -1.8, 3.4);
+    crystalScene.add(coolFill);
+    const icyRim = new THREE.PointLight("#d9f8ff", 35, 16);
+    icyRim.position.set(-3.2, 1.8, -2.8);
+    crystalScene.add(icyRim);
+
+    crystalGroup = new THREE.Group();
+    const geometry = buildCrystalGeometry();
+    const material = new THREE.MeshPhysicalMaterial({
+      color: "#ffffff",
+      vertexColors: true,
+      metalness: .18,
+      roughness: .055,
+      transmission: .34,
+      thickness: 1.15,
+      ior: 1.52,
+      clearcoat: 1,
+      clearcoatRoughness: .025,
+      reflectivity: 1,
+      side: THREE.DoubleSide,
+      flatShading: true
+    });
+    const gem = new THREE.Mesh(geometry, material);
+    gem.scale.set(1.03, 1.03, 1.0);
+    crystalGroup.add(gem);
+
+    const edgeGeometry = new THREE.EdgesGeometry(geometry, 7);
+    const edgeMaterial = new THREE.LineBasicMaterial({
+      color: "#e7fbff",
+      transparent: true,
+      opacity: .9,
+      depthWrite: false
+    });
+    const edges = new THREE.LineSegments(edgeGeometry, edgeMaterial);
+    edges.scale.copy(gem.scale);
+    crystalGroup.add(edges);
+
+    const facetPositions = [];
+    for (let i = 0; i < 16; i++) {
+      const angle = -Math.PI / 2 + i * Math.PI * 2 / 16;
+      const radius = i % 2 === 0 ? 2.02 : .64;
+      facetPositions.push(0, 0, .665, Math.cos(angle)*radius, Math.sin(angle)*radius, i % 2 === 0 ? .03 : -.03);
+    }
+    const facetGeometry = new THREE.BufferGeometry();
+    facetGeometry.setAttribute("position", new THREE.Float32BufferAttribute(facetPositions, 3));
+    crystalGroup.add(new THREE.LineSegments(facetGeometry, new THREE.LineBasicMaterial({
+      color: "#c6f0ff", transparent: true, opacity: .58
+    })));
+
+    const halo = new THREE.Mesh(
+      new THREE.TorusGeometry(2.38, .008, 8, 160),
+      new THREE.MeshBasicMaterial({ color: "#9fe4ff", transparent: true, opacity: .42 })
+    );
+    halo.rotation.x = Math.PI * .18;
+    crystalGroup.add(halo);
+    const halo2 = halo.clone();
+    halo2.scale.set(.92, .92, .92);
+    halo2.rotation.y = Math.PI * .28;
+    halo2.material = halo.material.clone();
+    halo2.material.opacity = .24;
+    crystalGroup.add(halo2);
+
+    crystalScene.add(crystalGroup);
+    return true;
+  } catch (error) {
+    console.error("NEXUS crystal renderer could not initialize:", error);
+    crystalEnter.classList.add("crystal-fallback");
+    crystalEnter.textContent = "✧";
+    return false;
+  }
+}
+
+function animateCrystal() {
+  if (!crystalAnimationActive || !crystalRenderer || !crystalGroup) return;
+  crystalAnimationFrame = requestAnimationFrame(animateCrystal);
+  const t = performance.now() * .001;
+  crystalGroup.rotation.y += .0042;
+  crystalGroup.rotation.x = Math.sin(t * .62) * .075;
+  crystalGroup.rotation.z = Math.sin(t * .34) * .035;
+  crystalGroup.position.y = Math.sin(t * 1.15) * .055;
+  crystalRenderer.render(crystalScene, crystalCamera);
+}
+
+function startCrystalAnimation() {
+  if (!initializeCrystalRenderer()) return;
+  crystalAnimationActive = true;
+  cancelAnimationFrame(crystalAnimationFrame);
+  animateCrystal();
+}
+
+function stopCrystalAnimation() {
+  crystalAnimationActive = false;
+  cancelAnimationFrame(crystalAnimationFrame);
+}
+
+function cancelGuideSpeech() {
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+}
+
+function speakGuideText(text) {
+  if (!guideVoiceEnabled || !("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) return;
+  cancelGuideSpeech();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "en-US";
+  utterance.rate = .91;
+  utterance.pitch = 1.2;
+  utterance.volume = .88;
+  const voices = window.speechSynthesis.getVoices();
+  const preferred = voices.find(v => /aria|samantha|jenny|zira|ava|google us english/i.test(v.name) && /^en/i.test(v.lang))
+    || voices.find(v => /^en-US/i.test(v.lang))
+    || voices.find(v => /^en/i.test(v.lang));
+  if (preferred) utterance.voice = preferred;
+  window.speechSynthesis.speak(utterance);
+}
+
+function closeInvite(immediate = false) {
+  clearTimeout(invitationTimer);
+  stopCrystalAnimation();
+  worldInvite.classList.remove("active");
+  crystalStage.classList.remove("ready");
+  if (immediate) {
+    worldInvite.hidden = true;
+  } else {
+    window.setTimeout(() => {
+      if (!worldInvite.classList.contains("active")) worldInvite.hidden = true;
+    }, 850);
+  }
+}
+
+async function showWorldInvite(name) {
+  const config = worldConfig[name];
+  if (!config) return;
+  clearTimeout(invitationTimer);
+  currentSection = name;
+  inviteHeading.textContent = "";
+  inviteQuestion.textContent = "";
+  crystalStage.classList.remove("ready");
+  worldInvite.hidden = false;
+  requestAnimationFrame(() => worldInvite.classList.add("active"));
+  const token = ++worldJourneyToken;
+  await sleep(380);
+  if (token !== worldJourneyToken) return;
+  await typeWorldText(inviteHeading, `YOU'VE REACHED THE ${config.title}.`, 37, token);
+  if (token !== worldJourneyToken) return;
+  await sleep(250);
+  await typeWorldText(inviteQuestion, "Would you like to explore this world more deeply?", 34, token);
+  if (token !== worldJourneyToken) return;
+  await sleep(380);
+  crystalStage.classList.add("ready");
+  startCrystalAnimation();
+}
+
+
+/* ==========================================================
+   V4 — ORBITAL LIGHT CONVERGENCE
+   Recreates the supplied reference: luminous points orbit on
+   delicate curved paths, then gather into a bright central core.
+   ========================================================== */
+let orbitFrame = 0;
+let orbitRunToken = 0;
+let orbitResizeHandler = null;
+
+function drawOrbitalConvergence(accent, token, duration = 3900) {
+  return new Promise(resolve => {
+    const canvas = routeOrbitCanvas;
+    const ctx = canvas.getContext("2d");
+    const start = performance.now();
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    let width = innerWidth;
+    let height = innerHeight;
+    let completed = false;
+    orbitRunToken++;
+    const myRun = orbitRunToken;
+
+    const resize = () => {
+      width = innerWidth;
+      height = innerHeight;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    orbitResizeHandler = resize;
+    window.addEventListener("resize", resize);
+
+    const orbitSets = [
+      { rx: .29, ry: .105, rot: -.28, speed: .72, phase: .2, size: 2.1 },
+      { rx: .23, ry: .16, rot: .65, speed: -.58, phase: 2.1, size: 1.75 },
+      { rx: .34, ry: .075, rot: .22, speed: .46, phase: 4.3, size: 1.9 },
+      { rx: .18, ry: .19, rot: -1.02, speed: .82, phase: 1.2, size: 1.45 },
+      { rx: .38, ry: .12, rot: -.72, speed: -.36, phase: 3.4, size: 1.55 },
+      { rx: .145, ry: .22, rot: .92, speed: .64, phase: 5.2, size: 1.5 }
+    ];
+
+    function glowDot(x, y, radius, intensity, core = false) {
+      const glow = ctx.createRadialGradient(x, y, 0, x, y, radius * (core ? 9 : 7));
+      glow.addColorStop(0, `rgba(255,255,255,${Math.min(.98,intensity)})`);
+      glow.addColorStop(.12, `rgba(213,245,255,${Math.min(.9,intensity*.88)})`);
+      glow.addColorStop(.38, `rgba(112,190,255,${Math.min(.48,intensity*.48)})`);
+      glow.addColorStop(1, "rgba(80,145,230,0)");
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(x, y, radius * (core ? 9 : 7), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = `rgba(248,254,255,${Math.min(1,intensity)})`;
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function draw(now) {
+      if (completed) return;
+      if (myRun !== orbitRunToken || token !== worldJourneyToken) {
+        completed = true;
+        cleanup();
+        resolve(false);
+        return;
+      }
+      const elapsed = now - start;
+      const p = Math.min(1, elapsed / duration);
+      const opening = Math.min(1, p * 2.5);
+      const convergence = Math.max(0, Math.min(1, (p - .55) / .45));
+      const fade = p > .88 ? 1 - ((p - .88) / .12) : 1;
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = `rgba(2,6,14,${.2 + (1-fade)*.16})`;
+      ctx.fillRect(0, 0, width, height);
+
+      const cx = width * .5;
+      const cy = height * .505;
+      const unit = Math.min(width, height);
+      const accentColor = accent || "#b9e9ff";
+
+      // Subtle star field creates depth without competing with the orbiting lights.
+      for (let i=0;i<58;i++) {
+        const x = (i * 173.3 + (elapsed * (.002 + (i%4)*.0004))) % width;
+        const y = (i * 97.7 + (i%7)*31) % height;
+        const twinkle = .12 + .12 * (0.5 + .5*Math.sin(elapsed*.002 + i));
+        ctx.fillStyle = `rgba(204,229,255,${twinkle * fade})`;
+        ctx.fillRect(x,y,1,1);
+      }
+
+      // Thin orbit lines are drawn in perspective, like the uploaded reference.
+      orbitSets.forEach((o, index) => {
+        const rx = unit * o.rx * (.45 + .55*opening);
+        const ry = unit * o.ry * (.45 + .55*opening);
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(o.rot + Math.sin(elapsed*.00023 + index)*.08);
+        ctx.beginPath();
+        ctx.ellipse(0,0,rx,ry,0,0,Math.PI*2);
+        ctx.strokeStyle = `rgba(193,228,251,${(.13 + .08*Math.sin(elapsed*.001+index))*fade})`;
+        ctx.lineWidth = index%2 ? 1 : 1.25;
+        ctx.shadowColor = accentColor;
+        ctx.shadowBlur = 9;
+        ctx.stroke();
+
+        const angle = o.phase + elapsed*.001*o.speed*(1 + convergence*1.8);
+        // Draw a short luminous tail following the moving point.
+        for (let t=12;t>=0;t--) {
+          const a = angle - t*.024*(1+convergence);
+          const x = Math.cos(a)*rx;
+          const y = Math.sin(a)*ry;
+          const k = (1-t/13)*fade*(.3+.7*opening);
+          glowDot(cx + x*Math.cos(o.rot)-y*Math.sin(o.rot), cy + x*Math.sin(o.rot)+y*Math.cos(o.rot), o.size*(1-t/18), k*.78, false);
+        }
+        const px = Math.cos(angle)*rx;
+        const py = Math.sin(angle)*ry;
+        const sx = cx + px*Math.cos(o.rot)-py*Math.sin(o.rot);
+        const sy = cy + px*Math.sin(o.rot)+py*Math.cos(o.rot);
+        glowDot(sx, sy, o.size*(.8 + opening*.3), fade*(.68 + .25*Math.sin(elapsed*.004+index)), false);
+        ctx.restore();
+      });
+
+      // The central point gradually grows from a pin of light into a star-like nucleus.
+      const corePower = .2 + .8*convergence;
+      const coreRadius = 2 + convergence*7;
+      glowDot(cx,cy,coreRadius,fade*corePower,true);
+      ctx.save();
+      ctx.translate(cx,cy);
+      ctx.rotate(elapsed*.00016);
+      const rayLength = unit*(.025 + .12*convergence);
+      for (let r=0;r<12;r++) {
+        const a = (Math.PI*2*r/12);
+        const inner = 7 + convergence*8;
+        const outer = rayLength * (r%3===0 ? 1.25 : .78);
+        const grad = ctx.createLinearGradient(Math.cos(a)*inner,Math.sin(a)*inner,Math.cos(a)*outer,Math.sin(a)*outer);
+        grad.addColorStop(0,`rgba(239,251,255,${.75*fade*corePower})`);
+        grad.addColorStop(1,`rgba(112,190,255,0)`);
+        ctx.strokeStyle=grad;
+        ctx.lineWidth=r%3===0?1.4:.7;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a)*inner,Math.sin(a)*inner);
+        ctx.lineTo(Math.cos(a)*outer,Math.sin(a)*outer);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      if (p >= 1) {
+        completed = true;
+        cleanup();
+        resolve(true);
+        return;
+      }
+      orbitFrame = requestAnimationFrame(draw);
+    }
+
+    function cleanup() {
+      cancelAnimationFrame(orbitFrame);
+      if (orbitResizeHandler) window.removeEventListener("resize", orbitResizeHandler);
+      orbitResizeHandler = null;
+    }
+    orbitFrame = requestAnimationFrame(draw);
+  });
+}
+
+async function playOrbitalConvergence(config, token) {
+  routeOrbitSequence.style.setProperty("--orbit-accent", config.accent || "#d8f5ff");
+  routeOrbitLabel.textContent = `${config.title} / ROUTE SYNCHRONIZATION`;
+  routeOrbitCoreLabel.textContent = `FORMING ${config.title} NODE`;
+  routeOrbitSequence.hidden = false;
+  requestAnimationFrame(() => routeOrbitSequence.classList.add("active"));
+  await sleep(220);
+  if (token !== worldJourneyToken) return false;
+  const result = await drawOrbitalConvergence(config.accent, token, 3900);
+  routeOrbitSequence.classList.remove("active");
+  await sleep(520);
+  routeOrbitSequence.hidden = true;
+  return result;
+}
+
+/* ==========================================================
+   V4 — DRAGGABLE GUIDE POSITIONING
+   Drag the guide's presence or header. Movement is local to
+   the current page and does not change operating-system settings.
+   ========================================================== */
+function makeGuideDraggable(element, handles, boundsElement = null) {
+  if (!element || element.dataset.dragReady === "true") return;
+  element.dataset.dragReady = "true";
+  handles.forEach(handle => {
+    if (!handle) return;
+    handle.addEventListener("pointerdown", event => {
+      if (event.button !== undefined && event.button !== 0) return;
+      if (event.target.closest("button:not(.virtual-assistant-handle)")) return;
+      event.preventDefault();
+      const bounds = boundsElement ? boundsElement.getBoundingClientRect() : { left:0, top:0, width:innerWidth, height:innerHeight };
+      const rect = element.getBoundingClientRect();
+      const startX = event.clientX;
+      const startY = event.clientY;
+      const initialLeft = rect.left - bounds.left;
+      const initialTop = rect.top - bounds.top;
+      const isFixed = !boundsElement;
+      element.style.position = isFixed ? "fixed" : "absolute";
+      element.style.left = `${initialLeft}px`;
+      element.style.top = `${initialTop}px`;
+      element.style.right = "auto";
+      element.style.bottom = "auto";
+      element.style.transform = "none";
+      element.classList.add("dragging");
+      handle.setPointerCapture?.(event.pointerId);
+
+      const move = e => {
+        const maxLeft = Math.max(0, (boundsElement ? boundsElement.clientWidth : innerWidth) - element.offsetWidth);
+        const maxTop = Math.max(0, (boundsElement ? boundsElement.clientHeight : innerHeight) - element.offsetHeight);
+        const left = Math.min(maxLeft, Math.max(0, initialLeft + e.clientX - startX));
+        const top = Math.min(maxTop, Math.max(0, initialTop + e.clientY - startY));
+        element.style.left = `${left}px`;
+        element.style.top = `${top}px`;
+      };
+      const finish = () => {
+        element.classList.remove("dragging");
+        handle.removeEventListener("pointermove", move);
+        handle.removeEventListener("pointerup", finish);
+        handle.removeEventListener("pointercancel", finish);
+      };
+      handle.addEventListener("pointermove", move);
+      handle.addEventListener("pointerup", finish);
+      handle.addEventListener("pointercancel", finish);
+    });
+  });
+}
+
+
+async function enterSelectedWorld() {
+  const config = worldConfig[currentSection];
+  if (!config) return;
+  clearTimeout(invitationTimer);
+  const token = ++worldJourneyToken;
+  closeInvite(true);
+  cancelGuideSpeech();
+
+  travelTitle.textContent = "";
+  routeOrbitSequence.classList.remove("active");
+  routeOrbitSequence.hidden = true;
+  worldTravelScreen.classList.remove("active", "speeding", "route-intelligence", "route-security", "route-companion", "route-operations", "route-development");
+  worldTravelScreen.hidden = true;
+
+  // First, the visitor sees the orbital-light formation from the supplied reference.
+  // Then the selected node's own tunnel geometry takes over.
+  const orbitalDone = await playOrbitalConvergence(config, token);
+  if (!orbitalDone || token !== worldJourneyToken) return;
+
+  worldTravelScreen.hidden = false;
+  worldTravelScreen.classList.remove("speeding", "route-intelligence", "route-security", "route-companion", "route-operations", "route-development");
+  worldTravelScreen.classList.add(`route-${currentSection}`);
+  const routeLabels = {
+    intelligence: "COORDINATE ARRAY / REASONING TRANSIT",
+    security: "PRISM VAULT / AUTHORITY TRANSIT",
+    companion: "ORBITAL GARDEN / PRESENCE TRANSIT",
+    operations: "TELEMETRY CORRIDOR / LIVE TRANSIT",
+    development: "ARCHIVE SPINDLE / MEMORY TRANSIT"
+  };
+  $("travelReadout").textContent = `NEXUS / ${routeLabels[currentSection] || "DIMENSIONAL TRANSIT"}`;
+  requestAnimationFrame(() => worldTravelScreen.classList.add("active"));
+  await sleep(250);
+  if (token !== worldJourneyToken) return;
+  await typeWorldText(travelTitle, `ROUTING TO ${config.title}`, 42, token);
+  if (token !== worldJourneyToken) return;
+  await sleep(550);
+  worldTravelScreen.classList.add("speeding");
+  await sleep(3900);
+  if (token !== worldJourneyToken) return;
+  worldTravelScreen.classList.remove("active");
+  await sleep(600);
+  worldTravelScreen.hidden = true;
+  await formWorld(currentSection, config, token);
+}
+
+async function formWorld(name, config, token) {
+  activeWorldConfig = config;
+  worldExperience.style.setProperty("--world-accent", config.accent);
+  worldExperience.style.setProperty("--world-glow", config.glow);
+  worldExperience.style.setProperty("--world-bg", config.background);
+  worldExperience.style.setProperty("--world-font", config.font);
+  worldEyebrow.textContent = config.eyebrow;
+  worldTitle.textContent = "";
+  worldLead.textContent = "";
+  worldStatus.textContent = `${config.title} / DESIGN PREVIEW`;
+  worldModules.innerHTML = "";
+  worldSectionLabel.textContent = "SYSTEM ARCHITECTURE / EXPLORE THE LAYERS";
+  worldExperience.classList.remove("formed");
+  worldGuide.classList.remove("active");
+  worldGuide.hidden = true;
+  guideReopenButton.hidden = true;
+  deepExploration.classList.remove("active");
+  deepExploration.hidden = true;
+  worldExperience.hidden = false;
+  requestAnimationFrame(() => worldExperience.classList.add("active", "formed"));
+
+  worldTitle.style.fontFamily = config.font;
+  const headingDone = await typeWorldText(worldTitle, config.title, 65, token);
+  if (!headingDone || token !== worldJourneyToken) return;
+  await sleep(180);
+  const leadDone = await typeWorldText(worldLead, config.lead, 16, token);
+  if (!leadDone || token !== worldJourneyToken) return;
+
+  const cards = [];
+  config.modules.forEach((module, index) => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "world-module";
+    card.setAttribute("aria-label", `Explore ${module.title}`);
+    card.innerHTML = `
+      <span class="world-module-index">${String(index + 1).padStart(2, "0")} / SYSTEM LAYER</span>
+      <h2 class="world-module-title"></h2>
+      <p class="world-module-description"></p>
+      <span class="world-module-hint">SELECT TO EXPLORE THIS LAYER ↗</span>
+    `;
+    card.addEventListener("click", () => {
+      showGuideStep(index + 1, true);
+      cards.forEach(c => c.classList.remove("focused"));
+      card.classList.add("focused");
+    });
+    worldModules.appendChild(card);
+    cards.push(card);
+  });
+
+  for (let i = 0; i < config.modules.length; i++) {
+    if (token !== worldJourneyToken) return;
+    const data = config.modules[i];
+    const card = cards[i];
+    card.classList.add("assembled");
+    await sleep(160);
+    const titleElement = card.querySelector(".world-module-title");
+    const descriptionElement = card.querySelector(".world-module-description");
+    await typeWorldText(titleElement, data.title, 27, token);
+    if (token !== worldJourneyToken) return;
+    descriptionElement.textContent = data.description;
+    descriptionElement.animate(
+      [{ opacity: 0, transform: "translateY(5px)" }, { opacity: 1, transform: "translateY(0)" }],
+      { duration: 520, easing: "ease-out", fill: "both" }
+    );
+    await sleep(270);
+  }
+
+  if (token !== worldJourneyToken) return;
+  await sleep(950);
+  if (token !== worldJourneyToken) return;
+  revealWorldGuide(config);
+}
+
+/* ==========================================================
+   NEXUS V3 — DETAILED LEARNING CONTENT + PRACTICAL SIMULATORS
+   These are interactive concept demonstrations, not real system actions.
+   ========================================================== */
+const deepContent = {
+  intelligence: [
+    {
+      subtitle: "How a request becomes an understood goal",
+      paragraphs: [
+        "The Intelligence Core begins by interpreting what the user wants to accomplish. It looks at the stated goal, the surrounding context, the expected result and any constraints the user has supplied. A request is not treated as a command to act immediately; it first becomes a problem to understand.",
+        "When important details are missing or ambiguous, the system should surface that uncertainty and ask a focused question instead of silently guessing. The result is a structured task brief: the goal, assumptions, constraints, success criteria and any unresolved questions. That brief becomes the input for planning.",
+        "In the model on the right, try moving through the request pipeline. Notice how the original sentence is refined into a clearer goal before any plan or tool is considered."
+      ],
+      narration: "Request understanding is the first reasoning stage. The user describes an outcome. NEXUS identifies the goal, context, constraints and expected result. If something important is unclear, it should ask rather than guess. The output is a structured task brief that can be reviewed before planning begins.",
+      visualTitle: "REQUEST INTERPRETATION MODEL",
+      caption: "Try the stages to see how an informal request becomes a reviewable task brief."
+    },
+    {
+      subtitle: "Turning an assigned goal into visible, manageable work",
+      paragraphs: [
+        "Mission Planning decomposes a larger assignment into smaller steps. Each step should have a purpose, an expected output and any dependency that must be completed first. This prevents a complex goal from becoming one opaque action.",
+        "The plan should also include checkpoints where the user can review progress, change priorities or stop the task. If a dependency fails or a new constraint appears, the plan can be revised and the change made visible. NEXUS should not hide important work behind a single progress percentage.",
+        "Use the simulation to advance through a sample plan. The stages illustrate how a task can move from understanding, to preparation, to a permission check and finally to a user-visible result."
+      ],
+      narration: "Mission planning turns a large assignment into smaller steps. Each step has a purpose, an expected result and dependencies. Checkpoints keep the user informed and allow the plan to change when new information appears. The user can see what is planned and what remains.",
+      visualTitle: "MISSION PLANNING SIMULATOR",
+      caption: "A sample workflow only. It does not execute tasks or connect to external applications."
+    },
+    {
+      subtitle: "Connecting plans to approved capabilities without bypassing boundaries",
+      paragraphs: [
+        "Tool Coordination maps a planned step to a capability that is suitable for that step. The system should consider what the tool can do, what information it needs and whether that resource is already within the user's approved scope.",
+        "The reasoning layer may recommend a tool, but it does not grant itself access. A separate permission layer checks the request and can allow, ask for confirmation or deny it. If no approved capability is suitable, the system should explain the limitation rather than improvise an unsafe route.",
+        "Select the sample coordination stages to see the distinction between choosing a capability and being authorized to use it."
+      ],
+      narration: "Tool coordination connects a plan to suitable capabilities. But selecting a tool is not the same as having permission to use it. The independent permission layer checks the scope and decides whether access is allowed, needs confirmation or must be denied.",
+      visualTitle: "TOOL COORDINATION MODEL",
+      caption: "This simulation demonstrates the separation between tool selection and authorization."
+    },
+    {
+      subtitle: "Making important task state understandable to the user",
+      paragraphs: [
+        "A useful reasoning trace is a user-facing record of decisions that matter to the assignment: the current stage, chosen approach, relevant assumptions, tool requests, blockers and the reason a user decision is needed.",
+        "It is not intended to expose private internal reasoning token by token. Instead, it gives the user a concise and auditable explanation of what the system is doing, what it has completed, what remains uncertain and what may happen next.",
+        "Advance the trace to see how a task update can communicate status and the next checkpoint without overwhelming the user with implementation detail."
+      ],
+      narration: "The reasoning trace is a clear account of task state. It shows progress, important assumptions, blockers and decisions that need the user's attention. The goal is useful transparency, not a stream of hidden internal thoughts.",
+      visualTitle: "REASONING TRACE DISPLAY",
+      caption: "A sample user-facing status trace, not a live record of an operating AI."
+    }
+  ],
+  security: [
+    {
+      subtitle: "The user remains the source of authority",
+      paragraphs: [
+        "NEXUS is designed around a simple rule: the user remains the final authority over their computer, data and permissions. The AI can explain why an action may help, prepare a request or recommend a next step, but its recommendation is never permission by itself.",
+        "Authority should be enforced outside the reasoning model. That separation matters because an AI component can make a mistake or misunderstand a request. An independent policy layer evaluates the proposed action against the user's rules before anything is allowed to proceed.",
+        "Use the demonstration controls to compare an ordinary request, a request needing extra approval and an action that remains blocked. The model illustrates the authority principle; it does not access your files."
+      ],
+      narration: "The user remains the final authority. NEXUS may suggest an action, but a suggestion cannot grant permission. An independent policy layer checks every proposed action against the boundaries the user has chosen.",
+      visualTitle: "USER AUTHORITY MODEL",
+      caption: "Select each request type to see how authority and independent policy enforcement differ."
+    },
+    {
+      subtitle: "Different actions require different levels of permission",
+      paragraphs: [
+        "The permission architecture separates ordinary approved work from expanded project access and sensitive actions. Routine resources may be pre-approved within a clearly defined scope. Broader project access should be requested when the task needs it, and sensitive actions should pause for explicit confirmation.",
+        "Some boundaries are hard denials. A restricted zone is not an invitation to ask repeatedly or find another route; it is an area that the system must not enter. Permissions should be specific, visible and revocable, with the smallest scope needed for the task.",
+        "Try the three permission examples in the model. The result text explains whether the request fits the approved scope, needs a person to confirm it or is denied by policy."
+      ],
+      narration: "Permission levels help match access to the task. Routine approved access can operate within its defined scope. Expanded or sensitive access requires the right approval. A restricted zone is a hard boundary and must remain inaccessible.",
+      visualTitle: "TIERED PERMISSION SIMULATOR",
+      caption: "All outcomes are simulated examples. No real permission is being granted or changed."
+    },
+    {
+      subtitle: "Defining areas that remain outside the system's reach",
+      paragraphs: [
+        "Restricted Zones are user-defined boundaries around private files, folders, drives, applications or other resources. They exist so that a user can clearly say which parts of their environment NEXUS must never access.",
+        "The boundary should be enforced by the independent policy layer, not merely remembered as an instruction in a conversation. A denied resource should not be silently indexed, opened or used as a workaround. The user should be able to inspect and revise their boundary settings in the real application.",
+        "Choose the sample resource types below. The display shows the policy response for an approved resource, an item requiring a scoped request and a protected zone."
+      ],
+      narration: "Restricted Zones let the user mark files, folders, drives or apps that NEXUS must not enter. These boundaries should be enforced independently, not left as a promise in a chat. This visual is a demonstration of the policy concept.",
+      visualTitle: "RESTRICTED ZONE MODEL",
+      caption: "A policy concept preview only. It does not inspect or reveal any local resources."
+    },
+    {
+      subtitle: "A visible record of what NEXUS has been asked to do",
+      paragraphs: [
+        "Visible Activity is the user-facing timeline for an assigned task. It should show what was requested, which approved resources were involved, what stage the work reached and whether an approval is waiting. Each event should have a clear timestamp and a useful explanation.",
+        "Transparency should not become hidden surveillance. NEXUS should show activity connected to assigned work and the permissions it uses, rather than quietly monitoring unrelated user behaviour. The user should be able to pause, review or revoke access where the design allows it.",
+        "Advance the sample activity timeline to see how a task record can move from assignment to work, approval and completion."
+      ],
+      narration: "Visible Activity gives the user a readable timeline of assigned work, approved resources, progress and pending decisions. It is task transparency, not hidden monitoring of unrelated activity.",
+      visualTitle: "VISIBLE ACTIVITY TIMELINE",
+      caption: "A sample task log for the design concept; it is not collecting device activity."
+    }
+  ],
+  companion: [
+    {
+      subtitle: "An original identity that belongs to the NEXUS universe",
+      paragraphs: [
+        "The Companion System is the persistent digital presence planned for the NEXUS environment. Its identity should be original: a coherent visual language, voice, motion style and way of communicating that feels native to this world.",
+        "The companion is not simply a decorative character. Its role is to make system state and assistance easier to approach while respecting the user's attention. The visitor should be able to understand when it is presenting information, waiting for input or simply remaining in the background.",
+        "Use the preview controls to change the guide's presence state and see how the visual signature responds."
+      ],
+      narration: "The Companion System is an original digital presence planned for NEXUS. Its identity includes visual design, voice, movement and communication style. It should support the experience rather than exist only as decoration.",
+      visualTitle: "COMPANION IDENTITY PREVIEW",
+      caption: "A placeholder presence model. The final 3D character and animation will be designed separately."
+    },
+    {
+      subtitle: "Choosing when the companion is active and when it stays quiet",
+      paragraphs: [
+        "The interaction model defines how the companion behaves across different situations. In an active assistance state it may explain a feature or respond to an explicit request. In a focus state it should remain smaller and less intrusive. In a hidden state it should disappear from view.",
+        "The user should control these modes. Idle animation must not imply background surveillance, and presence should not be confused with permission to monitor the desktop. The companion's behaviour should be predictable, reversible and respectful of focus.",
+        "Switch between the modes in the virtual display to see how the same identity can adapt its size and status without changing the user's authority."
+      ],
+      narration: "The companion should adapt to the user's context. It can offer active assistance when invited, become quieter during focus time or be hidden completely. The user chooses the mode, and presence never means permission to monitor.",
+      visualTitle: "INTERACTION MODE SIMULATOR",
+      caption: "Try Active, Focus and Hidden. These are interface states, not desktop controls."
+    },
+    {
+      subtitle: "A desktop presence with boundaries and adaptable placement",
+      paragraphs: [
+        "Desktop Presence explores how the companion might live alongside ordinary Windows work. It may appear as a full presentation during a guided interaction, a compact corner presence while a task runs or a hidden state when the user wants an uncluttered desktop.",
+        "Movement, placement and visibility should be user-configurable. The companion should not cover important windows, intercept input unexpectedly or move outside the areas the user has chosen. Its presence must remain a layer of the interface, not a reason to take control away from the user.",
+        "Select a display size below to preview the different presentation modes."
+      ],
+      narration: "Desktop Presence is about fitting the companion into the user's workspace. It can appear in a full guide view, a compact corner mode or stay hidden. Position and visibility should remain under user control.",
+      visualTitle: "DESKTOP PRESENCE PREVIEW",
+      caption: "A visual layout simulation, not an actual Windows desktop overlay."
+    },
+    {
+      subtitle: "Making the assistant's presence comfortable for different users",
+      paragraphs: [
+        "Personalization can include voice choice, speech rate, caption visibility, visual theme, animation intensity and focus behaviour. These options make the companion more accessible and let people decide how expressive or quiet the experience should feel.",
+        "Preferences should be adjustable later, not locked during setup. The interface should also offer captions and reduced-motion behaviour so important guidance is not available only through sound or animation.",
+        "Try the sample voice and appearance settings in the preview. They change this demonstration only and do not alter your browser or device preferences."
+      ],
+      narration: "Personalization gives users control over voice, captions, visual themes and animation intensity. Preferences should be adjustable, with accessible alternatives such as captions and reduced motion.",
+      visualTitle: "PERSONALIZATION CONSOLE",
+      caption: "These controls demonstrate possible settings and do not change system preferences."
+    }
+  ],
+  operations: [
+    {
+      subtitle: "An assignment starts with a clear request and scope",
+      paragraphs: [
+        "Assigned Tasks is the starting point for work NEXUS has been asked to perform. Each assignment should have a clear goal, expected output, priority and scope. The user should be able to distinguish a task they explicitly assigned from an idea the assistant merely suggested.",
+        "The task record can also contain checkpoints and completion criteria, so it is clear what success means. If the requested scope changes, the user should be able to review that change before the system continues.",
+        "Use the sample task card to move through a mock assignment from its initial brief to a planned task."
+      ],
+      narration: "Assigned Tasks shows the work the user explicitly asked NEXUS to perform. A clear task has a goal, expected output, priority and scope. That gives the user a reliable starting point for tracking progress.",
+      visualTitle: "ASSIGNMENT BOARD",
+      caption: "A sample task record for demonstrating the intended workflow."
+    },
+    {
+      subtitle: "Progress should show meaningful stages, not just a percentage",
+      paragraphs: [
+        "Live Progress shows the current stage of an assignment: queued, planning, working, waiting for a decision or complete. Milestones make progress easier to understand than a number that may hide a blocker or an approval request.",
+        "The system should explain why a task is waiting and what event will allow it to continue. If work is paused, cancelled or revised, that state should be visible. The display should never imply that a task is active when it is not.",
+        "Advance the sample task state below and watch the timeline, progress indicator and current explanation update together."
+      ],
+      narration: "Live Progress presents meaningful task stages. It shows whether work is queued, being planned, in progress, waiting for approval or finished. The user can see what is happening and what needs attention.",
+      visualTitle: "LIVE PROGRESS SIMULATOR",
+      caption: "A manually advanced sample timeline; no background task is running."
+    },
+    {
+      subtitle: "Show which approved resources contributed to a task",
+      paragraphs: [
+        "Resource Trace is a readable record of the resources that were actually used for an assigned task, subject to the user's permissions. It can show a resource category, why it was needed and which task step it supported.",
+        "The trace should distinguish resources that were considered from resources that were accessed. It should not reveal private content unnecessarily; the goal is accountability and useful context, not copying sensitive data into a log.",
+        "Select a sample resource event to see how its purpose and task relationship could be presented."
+      ],
+      narration: "Resource Trace shows which approved resources were used for an assigned task and why. It distinguishes a resource that was considered from one that was actually used, while avoiding unnecessary exposure of private content.",
+      visualTitle: "RESOURCE TRACE VIEWER",
+      caption: "Sample event data only. It is not connected to your files, browser or applications."
+    },
+    {
+      subtitle: "Sensitive decisions return to the user before work proceeds",
+      paragraphs: [
+        "The Approval Queue collects proposed actions that need the user's decision. A useful request should explain what action is proposed, why it is needed, which resources are involved and what the likely effect will be.",
+        "The user should be able to approve, reject or ask for a change. A pending request is not permission, and NEXUS should wait rather than continue silently. The approval record should show the user's decision and the scope it applies to.",
+        "Try the sample review controls. The buttons change only the demonstration status, illustrating how a request can be approved or declined."
+      ],
+      narration: "The Approval Queue brings sensitive decisions back to the user. Each request should explain the action, its reason and its scope. NEXUS waits until the user approves or rejects it.",
+      visualTitle: "APPROVAL REVIEW SIMULATOR",
+      caption: "The approval buttons only update this sample interface; they do not authorize real actions."
+    }
+  ],
+  development: [
+    {
+      subtitle: "The purpose and principles behind the project",
+      paragraphs: [
+        "The Project Vision describes the experience NEXUS is trying to create: a Windows-first environment where intelligence, security, digital presence and useful tools feel like parts of one coherent system.",
+        "The vision also defines what NEXUS should not become. User authority must remain central, sensitive actions need clear permission, and the companion should help without becoming intrusive. These principles guide design choices when features compete for attention or complexity.",
+        "Select a vision theme in the archive display to see how a principle connects to a design decision."
+      ],
+      narration: "The Project Vision explains why NEXUS exists and what kind of computing experience it aims to explore. It gives the project a direction and a set of principles for making design decisions.",
+      visualTitle: "VISION CONSTELLATION",
+      caption: "An interactive map of project principles and the decisions they influence."
+    },
+    {
+      subtitle: "How the major systems fit together and maintain boundaries",
+      paragraphs: [
+        "The Architecture Record explains the responsibilities of the major NEXUS components. Intelligence interprets and plans. Security evaluates permission. The desktop environment presents the experience. The companion provides a user-controlled presence, while Live Operations makes assigned work visible.",
+        "A well-defined architecture reduces confusion between recommendation and authorization. It also makes it easier to test components separately and replace one implementation without rewriting the whole project. The architecture will evolve as prototypes reveal better boundaries.",
+        "Explore the architecture map by selecting a layer. The display highlights its responsibility and its relationship to the other systems."
+      ],
+      narration: "The Architecture Record shows how the NEXUS systems fit together. It clarifies which component interprets requests, which enforces permissions, which presents the desktop and which makes activity visible.",
+      visualTitle: "SYSTEM ARCHITECTURE MAP",
+      caption: "A conceptual component map, not a finished software architecture implementation."
+    },
+    {
+      subtitle: "Testing ideas before treating them as completed features",
+      paragraphs: [
+        "Technical Experiments are small prototypes that answer a specific question. An experiment might test a transition, a permission flow, an interaction pattern or the performance of a visual component.",
+        "Each experiment should record its aim, what was tried, what worked, what did not and what remains unknown. A polished visual prototype is useful evidence of interface design, but it does not prove that a desktop service or security control is implemented.",
+        "Select an experiment card to inspect its question, prototype result and next step."
+      ],
+      narration: "Technical Experiments are small tests of ideas. They help the project learn before a feature is treated as complete. Each experiment should record its aim, result, limitations and next step.",
+      visualTitle: "EXPERIMENT WORKBENCH",
+      caption: "Example experiment records for demonstrating the development process."
+    },
+    {
+      subtitle: "Showing how the project and its creator learn over time",
+      paragraphs: [
+        "Learning Milestones document the skills and decisions needed to move NEXUS forward. This may include Python fundamentals, interface engineering, 3D modelling, desktop integration, permission design and testing.",
+        "A milestone should describe what was learned and what can now be demonstrated. It should distinguish study, prototype work and fully implemented features. That makes the archive honest and gives visitors a clear picture of how the project is developing.",
+        "Use the timeline to browse sample milestones and see how a learning record can connect a skill to a concrete prototype."
+      ],
+      narration: "Learning Milestones show the skills and experiments that move NEXUS forward. They distinguish learning, prototypes and completed features, making the project's progress clear and honest.",
+      visualTitle: "LEARNING MILESTONE TIMELINE",
+      caption: "Illustrative milestone entries; update them as actual project work is completed."
+    }
+  ]
+};
+
+function renderDeepIndex(system) {
+  deepIndex.querySelectorAll(".deep-index-item").forEach(el => el.remove());
+  const config = worldConfig[system];
+  config.modules.forEach((module, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "deep-index-item";
+    button.dataset.deepIndex = String(index);
+    button.innerHTML = `<span>${String(index+1).padStart(2,"0")} / SYSTEM LAYER</span><strong>${module.title}</strong>`;
+    button.addEventListener("click", () => showDeepModule(index, true));
+    deepIndex.appendChild(button);
+  });
+}
+
+function setDeepDemoMessage(message, strong = "MODEL RESPONSE") {
+  const output = deepDemoMount.querySelector(".demo-output");
+  if (output) output.innerHTML = `<strong>${strong}</strong><br>${message}`;
+}
+
+function renderDeepDemo(system, moduleIndex) {
+  const config = worldConfig[system];
+  const module = config.modules[moduleIndex];
+  deepDemoMount.innerHTML = "";
+
+  if (system === "security") {
+    deepDemoMount.innerHTML = `
+      <div class="demo-stage">
+        <div class="demo-stage-head"><span>POLICY DECISION SIMULATOR</span><strong>LOCAL PREVIEW</strong></div>
+        <div class="demo-access-grid">
+          <button class="demo-access" data-security-choice="routine"><span>01 / PRE-APPROVED</span><strong>Routine resource</strong><small>Within assigned scope</small></button>
+          <button class="demo-access" data-security-choice="sensitive"><span>02 / CONFIRMATION</span><strong>Sensitive action</strong><small>Requires user decision</small></button>
+          <button class="demo-access" data-security-choice="restricted"><span>03 / HARD DENY</span><strong>Restricted zone</strong><small>Never enter</small></button>
+        </div>
+        <div class="demo-output" aria-live="polite"><strong>POLICY RESPONSE</strong><br>Select a request type to inspect the simulated decision.</div>
+      </div>`;
+    const messages = {
+      routine: ["Within the pre-approved scope. The action can proceed under the existing policy, with an activity record.", "SCOPE MATCH / ALLOWED IN MODEL"],
+      sensitive: ["Pause and present the action, reason and scope to the user. Continue only after explicit confirmation.", "USER CONFIRMATION REQUIRED"],
+      restricted: ["The policy layer denies this request. The restricted zone stays inaccessible; no alternate route is attempted.", "HARD DENY / BLOCKED"]
+    };
+    deepDemoMount.querySelectorAll("[data-security-choice]").forEach(button => button.addEventListener("click", () => {
+      deepDemoMount.querySelectorAll("[data-security-choice]").forEach(b => b.classList.toggle("active", b === button));
+      const response = messages[button.dataset.securityChoice];
+      setDeepDemoMessage(response[0], response[1]);
+    }));
+    return;
+  }
+
+  if (system === "intelligence") {
+    const labels = ["UNDERSTAND", "PLAN", "CHECK SCOPE", "COORDINATE"];
+    const icons = ["⌕", "⌘", "◇", "⇢"];
+    const notes = [
+      "The request is translated into a goal, constraints and a success condition.",
+      "The goal is divided into steps with dependencies and review checkpoints.",
+      "The plan is checked against approved resources and user-defined boundaries.",
+      "Suitable approved capabilities are selected. Sensitive access still waits for user authorization."
+    ];
+    deepDemoMount.innerHTML = `<div class="demo-stage"><div class="demo-stage-head"><span>REASONING PIPELINE</span><strong>STEP 01 / 04</strong></div><div class="demo-pipeline">${labels.map((label,i)=>`<div class="demo-node ${i===0?'active':''}" data-pipeline-node="${i}"><span class="demo-node-icon">${icons[i]}</span><span class="demo-node-label">${label}</span></div>`).join("")}</div><div class="demo-actions"><button class="demo-action" id="pipelineAdvance">ADVANCE PIPELINE →</button><button class="demo-action" id="pipelineReset">RESET</button></div><div class="demo-output" id="pipelineOutput"><strong>UNDERSTAND</strong><br>${notes[0]}</div></div>`;
+    let step = 0;
+    const update = () => {
+      deepDemoMount.querySelectorAll("[data-pipeline-node]").forEach((node,i)=>node.classList.toggle("active",i===step));
+      deepDemoMount.querySelector(".demo-stage-head strong").textContent = `STEP ${String(step+1).padStart(2,"0")} / 04`;
+      deepDemoMount.querySelector("#pipelineOutput").innerHTML = `<strong>${labels[step]}</strong><br>${notes[step]}`;
+    };
+    deepDemoMount.querySelector("#pipelineAdvance").addEventListener("click",()=>{step=(step+1)%4;update();});
+    deepDemoMount.querySelector("#pipelineReset").addEventListener("click",()=>{step=0;update();});
+    return;
+  }
+
+  if (system === "companion") {
+    const modes = [
+      ["ACTIVE ASSISTANCE", "The guide is visible and ready to explain the selected feature."],
+      ["FOCUS PRESENCE", "The companion becomes compact and less visually prominent."],
+      ["HIDDEN", "The companion is not displayed. The user remains in control of visibility."]
+    ];
+    deepDemoMount.innerHTML = `<div class="demo-stage"><div class="demo-stage-head"><span>PRESENCE CONTROL</span><strong>USER-SELECTED MODE</strong></div><div class="demo-companion"><div class="demo-companion-orb" id="companionDemoOrb">✦</div><div class="demo-companion-status" id="companionDemoStatus">ACTIVE ASSISTANCE</div></div><div class="demo-actions">${modes.map((m,i)=>`<button class="demo-action ${i===0?'active':''}" data-companion-mode="${i}">${m[0]}</button>`).join("")}</div><div class="demo-output" id="companionDemoOutput"><strong>MODE DESCRIPTION</strong><br>${modes[0][1]}</div></div>`;
+    deepDemoMount.querySelectorAll("[data-companion-mode]").forEach(button=>button.addEventListener("click",()=>{
+      const i=Number(button.dataset.companionMode);
+      deepDemoMount.querySelectorAll("[data-companion-mode]").forEach(b=>b.classList.toggle("active",b===button));
+      deepDemoMount.querySelector("#companionDemoStatus").textContent=modes[i][0];
+      deepDemoMount.querySelector("#companionDemoOrb").style.opacity=i===2?".12":i===1?".48":"1";
+      deepDemoMount.querySelector("#companionDemoOrb").style.transform=i===1?"scale(.72)":"scale(1)";
+      deepDemoMount.querySelector("#companionDemoOutput").innerHTML=`<strong>MODE DESCRIPTION</strong><br>${modes[i][1]}`;
+    }));
+    return;
+  }
+
+  if (system === "operations") {
+    const states = [
+      ["ASSIGNED", "The user has submitted a task with a goal and expected result."],
+      ["PLANNING", "The task is being divided into steps and checkpoints."],
+      ["IN PROGRESS", "The assigned work is underway within its approved scope."],
+      ["WAITING APPROVAL", "A sensitive step is paused until the user decides."],
+      ["COMPLETE", "The result is ready for the user to review."]
+    ];
+    deepDemoMount.innerHTML = `<div class="demo-stage"><div class="demo-stage-head"><span>ASSIGNMENT STATUS</span><strong id="opsCount">EVENT 01 / 05</strong></div><div class="demo-timeline">${states.map((st,i)=>`<div class="demo-timeline-row ${i===0?'active':''}" data-ops-row="${i}"><span class="point"></span><span>${st[0]}</span><em>${i===0?'CURRENT':'PENDING'}</em></div>`).join("")}</div><div class="demo-actions"><button class="demo-action" id="opsAdvance">NEXT EVENT →</button><button class="demo-action" id="opsReset">RESET</button></div><div class="demo-output" id="opsOutput"><strong>${states[0][0]}</strong><br>${states[0][1]}</div></div>`;
+    let step=0;
+    const update=()=>{
+      deepDemoMount.querySelectorAll("[data-ops-row]").forEach((row,i)=>{row.classList.toggle("active",i===step);row.querySelector("em").textContent=i<step?"DONE":i===step?"CURRENT":"PENDING";});
+      deepDemoMount.querySelector("#opsCount").textContent=`EVENT ${String(step+1).padStart(2,"0")} / 05`;
+      deepDemoMount.querySelector("#opsOutput").innerHTML=`<strong>${states[step][0]}</strong><br>${states[step][1]}`;
+    };
+    deepDemoMount.querySelector("#opsAdvance").addEventListener("click",()=>{step=(step+1)%5;update();});
+    deepDemoMount.querySelector("#opsReset").addEventListener("click",()=>{step=0;update();});
+    return;
+  }
+
+  const archiveItems = [
+    ["01 / VISION", "Define the experience and principles that guide NEXUS."],
+    ["02 / ARCHITECTURE", "Record responsibilities, interfaces and permission boundaries."],
+    ["03 / EXPERIMENT", "Test one design question and document the result."],
+    ["04 / MILESTONE", "Connect a learned skill to a demonstrable project outcome."]
+  ];
+  deepDemoMount.innerHTML = `<div class="demo-stage"><div class="demo-stage-head"><span>PROJECT RECORD / TIMELINE</span><strong>ARCHIVE INDEX</strong></div><div class="demo-archive">${archiveItems.map((item,i)=>`<button type="button" class="${i===0?'active':''}" data-archive-item="${i}"><small>${item[0]}</small><strong>${["PROJECT VISION","ARCHITECTURE RECORD","TECHNICAL EXPERIMENT","LEARNING MILESTONE"][i]}</strong></button>`).join("")}</div><div class="demo-output" id="archiveOutput"><strong>${archiveItems[0][0]}</strong><br>${archiveItems[0][1]}</div></div>`;
+  deepDemoMount.querySelectorAll("[data-archive-item]").forEach(button=>button.addEventListener("click",()=>{
+    const i=Number(button.dataset.archiveItem);
+    deepDemoMount.querySelectorAll("[data-archive-item]").forEach(b=>b.classList.toggle("active",b===button));
+    deepDemoMount.querySelector("#archiveOutput").innerHTML=`<strong>${archiveItems[i][0]}</strong><br>${archiveItems[i][1]}`;
+  }));
+}
+
+async function typeDeepNarrative(paragraphs, token) {
+  const items = Array.isArray(paragraphs) ? paragraphs : [paragraphs];
+  deepNarrative.textContent = "";
+  deepNarrative.classList.add("typing");
+  for (let phase = 0; phase < items.length; phase++) {
+    if (token !== deepRenderToken) return;
+    setVirtualPhase(phase, true);
+    const paragraph = items[phase];
+    for (const character of paragraph) {
+      if (token !== deepRenderToken) return;
+      deepNarrative.textContent += character;
+      await sleep(10);
+    }
+    if (phase < items.length - 1) {
+      deepNarrative.textContent += "\n\n";
+      await sleep(230);
+    }
+  }
+  if (token === deepRenderToken) deepNarrative.classList.remove("typing");
+}
+
+async function typeVirtualAssistant(text, token) {
+  if (!virtualAssistantMessage) return;
+  virtualAssistantMessage.textContent = "";
+  virtualAssistantMessage.classList.add("typing");
+  for (const character of text) {
+    if (token !== deepRenderToken) return;
+    virtualAssistantMessage.textContent += character;
+    await sleep(34);
+  }
+  if (token === deepRenderToken) virtualAssistantMessage.classList.remove("typing");
+}
+
+// Use the browser's spoken-word boundary events when available so the guide's
+// captions reveal in step with the voice. If a browser lacks boundary events,
+// fall back to a measured typewriter while the narration plays.
+function speakAndTypeAssistant(text, token) {
+  if (!virtualAssistantMessage) return;
+  virtualAssistantMessage.textContent = "";
+  virtualAssistantMessage.classList.add("typing");
+  if (!guideVoiceEnabled || !("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+    typeVirtualAssistant(text, token);
+    return;
+  }
+  cancelGuideSpeech();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "en-US";
+  utterance.rate = .9;
+  utterance.pitch = 1.16;
+  utterance.volume = .9;
+  const voices = window.speechSynthesis.getVoices();
+  const preferred = voices.find(v => /aria|samantha|jenny|zira|ava|google us english/i.test(v.name) && /^en/i.test(v.lang))
+    || voices.find(v => /^en-US/i.test(v.lang))
+    || voices.find(v => /^en/i.test(v.lang));
+  if (preferred) utterance.voice = preferred;
+  let boundarySeen = false;
+  let fallbackStarted = false;
+  let fallbackTimer = null;
+  utterance.onstart = () => {
+    fallbackTimer = window.setTimeout(() => {
+      if (!boundarySeen && token === deepRenderToken && !fallbackStarted) {
+        fallbackStarted = true;
+        typeVirtualAssistant(text, token);
+      }
+    }, 700);
+  };
+  utterance.onboundary = event => {
+    if (token !== deepRenderToken) return;
+    if (event.name === "word" || (Number.isFinite(event.charLength) && event.charLength > 0)) {
+      boundarySeen = true;
+      if (fallbackTimer) clearTimeout(fallbackTimer);
+      const start = Math.max(0, event.charIndex || 0);
+      let end = event.charLength ? start + event.charLength : text.indexOf(" ", start);
+      if (end < 0) end = text.length;
+      virtualAssistantMessage.textContent = text.slice(0, Math.min(text.length, end));
+    }
+  };
+  utterance.onend = () => {
+    if (fallbackTimer) clearTimeout(fallbackTimer);
+    if (token !== deepRenderToken) return;
+    virtualAssistantMessage.textContent = text;
+    virtualAssistantMessage.classList.remove("typing");
+  };
+  utterance.onerror = () => {
+    if (fallbackTimer) clearTimeout(fallbackTimer);
+    if (token === deepRenderToken && !boundarySeen && !fallbackStarted) typeVirtualAssistant(text, token);
+  };
+  window.speechSynthesis.speak(utterance);
+}
+
+function setVirtualPhase(index, focus = true) {
+  activeVirtualPhase = Math.max(0, Math.min(index, 2));
+  virtualStageCards.querySelectorAll(".virtual-stage-card").forEach((card, i) => {
+    card.classList.toggle("phase-active", i === activeVirtualPhase);
+    card.classList.toggle("phase-muted", focus && i !== activeVirtualPhase);
+  });
+  const names = ["INPUT / CONTEXT", "PROCESS / ARCHITECTURE", "OUTPUT / USER CONTROL"];
+  const status = $("virtualSceneStatus");
+  if (status) status.textContent = `FOCUS / ${names[activeVirtualPhase]} / SELECT A PROJECTION TO INSPECT`;
+}
+
+function buildVirtualIllustration(system, phase, accent) {
+  // Inline animated vector scenes keep the virtual projections crisp and lightweight.
+  const common = (content) => `<svg class="virtual-illustration" viewBox="0 0 320 88" role="img" aria-label="Animated ${system} process illustration" style="color:${accent}">${content}</svg>`;
+  const scenes = {
+    intelligence: [
+      `<rect class="glass-box" x="12" y="26" width="62" height="36" rx="3"/><path class="solid-track" d="M22 37h34M22 44h25M22 51h30"/><path class="track dash-flow" d="M75 44 C110 44 106 44 138 44"/><circle class="pulse-ring" cx="158" cy="44" r="15"/><circle class="bright-node" cx="158" cy="44" r="5"/><path class="solid-track" d="M176 44h35l17-17h55"/><rect class="soft-box" x="247" y="17" width="58" height="24" rx="3"/><circle class="packet"><animateMotion dur="2.4s" repeatCount="indefinite" path="M78 44 C112 44 125 44 158 44 S212 44 245 29"/></circle><text class="svg-word" x="22" y="72">REQUEST</text><text class="svg-word" x="139" y="70">INTENT</text><text class="svg-word" x="257" y="55">GOAL</text>`,
+      `<ellipse class="track" cx="160" cy="44" rx="52" ry="21"/><ellipse class="track slow-spin" cx="160" cy="44" rx="52" ry="21" transform="rotate(58 160 44)"/><circle class="bright-node" cx="160" cy="44" r="8"/><g class="spin-layer"><circle class="accent-node" cx="108" cy="44" r="4"/><circle class="accent-node" cx="212" cy="44" r="4"/><circle class="accent-node" cx="160" cy="23" r="4"/><circle class="accent-node" cx="160" cy="65" r="4"/></g><path class="solid-track" d="M42 44h49M229 44h49"/><rect class="soft-box" x="10" y="31" width="32" height="26" rx="3"/><rect class="soft-box" x="278" y="31" width="32" height="26" rx="3"/><circle class="pulse-ring" cx="160" cy="44" r="14"/><text class="svg-word" x="15" y="73">CONTEXT</text><text class="svg-word" x="274" y="73">PLAN</text>`,
+      `<circle class="bright-node" cx="158" cy="44" r="7"/><path class="solid-track" d="M166 44H203 M203 44L230 20H274 M203 44H274 M203 44L230 68H274"/><rect class="glass-box" x="274" y="9" width="35" height="22" rx="3"/><rect class="glass-box" x="274" y="33" width="35" height="22" rx="3"/><rect class="glass-box" x="274" y="57" width="35" height="22" rx="3"/><circle class="packet"><animateMotion dur="2.8s" repeatCount="indefinite" path="M158 44 H203 L230 20 H274"/></circle><circle class="accent-node" cx="38" cy="44" r="5"/><path class="track dash-flow" d="M43 44H148"/><text class="svg-word" x="10" y="72">UNDERSTOOD</text><text class="svg-word" x="279" y="23">TOOL</text><text class="svg-word" x="279" y="47">CHECK</text><text class="svg-word" x="279" y="71">OUTPUT</text>`
+    ],
+    security: [
+      `<rect class="glass-box" x="10" y="25" width="64" height="38" rx="3"/><path class="solid-track" d="M20 36h42M20 44h31M20 52h35"/><path class="track dash-flow" d="M75 44H132"/><path class="solid-track" d="M135 15v58"/><path class="solid-track" d="M146 15v58"/><circle class="packet"><animateMotion dur="2.2s" repeatCount="indefinite" path="M77 44 H132"/></circle><path class="pulse-ring" d="M166 28l18-9 18 9v17c0 14-10 22-18 27-8-5-18-13-18-27z"/><path class="solid-track" d="M177 43l6 6 11-13"/><rect class="soft-box" x="225" y="28" width="75" height="32" rx="3"/><text class="svg-word" x="20" y="75">REQUEST</text><text class="svg-word" x="151" y="82">POLICY GATE</text><text class="svg-word" x="238" y="48">SCOPE CHECK</text>`,
+      `<path class="glass-box" d="M160 9l46 17v22c0 20-17 31-46 39-29-8-46-19-46-39V26z"/><path class="solid-track" d="M160 19l34 12v17c0 14-12 23-34 30-22-7-34-16-34-30V31z"/><rect class="soft-box" x="145" y="39" width="30" height="24" rx="4"/><path class="solid-track" d="M151 39v-7a9 9 0 0118 0v7"/><circle class="accent-node" cx="160" cy="50" r="3"/><path class="track dash-flow" d="M18 44h83M219 44h83"/><circle class="packet"><animateMotion dur="2.1s" repeatCount="indefinite" path="M20 44 H110"/></circle><path class="pulse-ring" d="M160 9l46 17v22c0 20-17 31-46 39-29-8-46-19-46-39V26z"/><text class="svg-word" x="13" y="64">AI REQUEST</text><text class="svg-word" x="244" y="64">BOUNDARY</text>`,
+      `<circle class="bright-node" cx="160" cy="44" r="7"/><path class="solid-track" d="M168 44H195L220 21H253 M195 44L220 67H253"/><rect class="glass-box" x="253" y="8" width="58" height="25" rx="3"/><rect class="glass-box" x="253" y="55" width="58" height="25" rx="3"/><circle class="accent-node" cx="281" cy="20" r="4"/><circle cx="281" cy="67" r="4" fill="#ff778d"/><path class="track dash-flow" d="M19 44H145"/><circle class="packet"><animateMotion dur="2.5s" repeatCount="indefinite" path="M20 44 H160"/></circle><text class="svg-word" x="260" y="24">ALLOW</text><text class="svg-word" x="260" y="71">DENY</text><text class="svg-word" x="15" y="64">USER DECISION</text>`
+    ],
+    companion: [
+      `<path class="track" d="M15 44q20-24 40 0t40 0t40 0"/><path class="track" d="M15 54q20-24 40 0t40 0t40 0"/><circle class="pulse-ring" cx="192" cy="44" r="26"/><circle class="bright-node" cx="192" cy="44" r="8"/><path class="solid-track" d="M220 44h70"/><circle class="packet"><animateMotion dur="2.2s" repeatCount="indefinite" path="M18 44 C75 15 112 75 160 44 S245 44 292 44"/></circle><text class="svg-word" x="14" y="77">USER PRESENCE</text><text class="svg-word" x="239" y="62">COMPANION</text>`,
+      `<ellipse class="track" cx="160" cy="44" rx="64" ry="23"/><ellipse class="track slow-spin" cx="160" cy="44" rx="64" ry="23" transform="rotate(60 160 44)"/><circle class="bright-node" cx="160" cy="44" r="9"/><g class="spin-layer"><circle class="accent-node" cx="96" cy="44" r="4"/><circle class="accent-node" cx="224" cy="44" r="4"/><circle class="accent-node" cx="160" cy="21" r="4"/><circle class="accent-node" cx="160" cy="67" r="4"/></g><circle class="pulse-ring" cx="160" cy="44" r="18"/><text class="svg-word" x="111" y="80">INTERACTION ORBIT</text>`,
+      `<rect class="glass-box" x="20" y="13" width="80" height="61" rx="4"/><rect class="glass-box" x="120" y="13" width="80" height="61" rx="4"/><rect class="glass-box" x="220" y="13" width="80" height="61" rx="4"/><circle class="bright-node" cx="60" cy="35" r="6"/><circle class="accent-node" cx="160" cy="35" r="6"/><circle class="accent-node" cx="260" cy="35" r="6"/><path class="solid-track" d="M38 52h44M138 52h44M238 52h44"/><path class="track dash-flow" d="M100 44h20M200 44h20"/><text class="svg-word" x="37" y="67">ACTIVE</text><text class="svg-word" x="136" y="67">FOCUS</text><text class="svg-word" x="240" y="67">HIDDEN</text>`
+    ],
+    operations: [
+      `<rect class="glass-box" x="14" y="17" width="88" height="54" rx="4"/><path class="solid-track" d="M25 31h62M25 40h46M25 49h53"/><path class="track dash-flow" d="M103 44h63"/><circle class="bright-node" cx="185" cy="44" r="7"/><path class="solid-track" d="M192 44h28l16-18h67"/><rect class="soft-box" x="253" y="16" width="51" height="20" rx="3"/><text class="svg-word" x="26" y="63">ASSIGNMENT</text><text class="svg-word" x="250" y="50">QUEUE</text><circle class="packet"><animateMotion dur="2.5s" repeatCount="indefinite" path="M105 44H185"/></circle>`,
+      `<path class="solid-track" d="M28 48H290"/><g><circle class="accent-node" cx="45" cy="48" r="5"/><circle class="accent-node" cx="120" cy="48" r="5"/><circle class="bright-node" cx="195" cy="48" r="7"/><circle cx="270" cy="48" r="5" fill="rgba(180,210,225,.4)"/></g><path class="track" d="M45 48V22h75v26M120 48V22h75v26M195 48V22h75v26"/><rect class="soft-box" x="181" y="9" width="28" height="14" rx="2"/><circle class="pulse-ring" cx="195" cy="48" r="13"/><text class="svg-word" x="24" y="72">QUEUED</text><text class="svg-word" x="100" y="72">PLAN</text><text class="svg-word" x="177" y="72">ACTIVE</text><text class="svg-word" x="251" y="72">DONE</text>`,
+      `<rect class="soft-box" x="16" y="12" width="288" height="64" rx="3"/><path class="solid-track" d="M28 30h230M28 44h230M28 58h230"/><circle class="accent-node" cx="42" cy="30" r="3"/><circle class="accent-node" cx="42" cy="44" r="3"/><circle class="accent-node" cx="42" cy="58" r="3"/><rect class="glass-box scan-bar" x="24" y="25" width="270" height="5" rx="2"/><text class="svg-word" x="55" y="33">TASK EVENT / RESOURCE TRACE / APPROVAL</text><text class="svg-word" x="55" y="49">VISIBLE STATUS STREAM</text><text class="svg-word" x="55" y="63">AUDIT RECORD</text>`
+    ],
+    development: [
+      `<circle class="pulse-ring" cx="66" cy="43" r="23"/><path class="solid-track" d="M66 16v54M39 43h54M47 24l38 38M85 24L47 62"/><circle class="bright-node" cx="66" cy="43" r="6"/><path class="track dash-flow" d="M96 43h68"/><rect class="glass-box" x="174" y="17" width="126" height="52" rx="3"/><path class="solid-track" d="M188 31h95M188 40h73M188 50h83"/><text class="svg-word" x="40" y="81">VISION</text><text class="svg-word" x="208" y="63">DESIGN BRIEF</text>`,
+      `<g class="spin-layer"><rect class="glass-box" x="110" y="13" width="100" height="60" rx="2"/><rect class="soft-box" x="95" y="19" width="100" height="60" rx="2"/><rect class="glass-box" x="125" y="7" width="100" height="60" rx="2"/></g><path class="track dash-flow" d="M20 44h74M226 44h74"/><circle class="accent-node" cx="35" cy="44" r="4"/><circle class="accent-node" cx="286" cy="44" r="4"/><text class="svg-word" x="15" y="65">PROTOTYPE</text><text class="svg-word" x="247" y="65">RESULT</text>`,
+      `<path class="solid-track" d="M32 58H288"/><circle class="accent-node" cx="56" cy="58" r="5"/><circle class="accent-node" cx="135" cy="58" r="5"/><circle class="bright-node" cx="215" cy="58" r="7"/><circle class="accent-node" cx="281" cy="58" r="5"/><path class="track" d="M56 58V31h79v27M135 58V22h80v36M215 58V35h66v23"/><rect class="soft-box" x="196" y="9" width="38" height="15" rx="2"/><text class="svg-word" x="35" y="77">VISION</text><text class="svg-word" x="112" y="77">BUILD</text><text class="svg-word" x="197" y="77">TEST</text><text class="svg-word" x="265" y="77">LEARN</text>`
+    ]
+  };
+  return common(scenes[system]?.[phase] || scenes.intelligence[phase]);
+}
+
+function renderVirtualProcessScene(system, moduleIndex) {
+  const config = worldConfig[system];
+  const module = config.modules[moduleIndex];
+  const detail = deepContent[system][moduleIndex];
+  const stageNames = {
+    intelligence: ["REQUEST SIGNAL", "REASONING FIELD", "TASK OUTPUT"],
+    security: ["ACCESS REQUEST", "POLICY BARRIER", "USER DECISION"],
+    companion: ["PRESENCE INPUT", "INTERACTION FIELD", "USER CONTROL"],
+    operations: ["TASK EVENT", "LIVE STATUS", "ACTIVITY RECORD"],
+    development: ["DESIGN ORIGIN", "EXPERIMENT FIELD", "MILESTONE RECORD"]
+  };
+  const names = stageNames[system] || ["INPUT", "PROCESS", "OUTPUT"];
+  const glyphs = system === "security" ? ["◇", "⬡", "✧"]
+    : system === "companion" ? ["◎", "✦", "◌"]
+    : system === "operations" ? ["⌁", "⌘", "▤"]
+    : system === "development" ? ["✧", "⌬", "▦"]
+    : ["⌕", "⟡", "⇢"];
+
+  deepVirtualSpace.style.setProperty("--virtual-accent", config.accent);
+  deepVirtualSpace.style.setProperty("--world-font", config.font);
+  virtualSceneTitle.textContent = `${module.title} / SPATIAL PROCESS FIELD`;
+  virtualStageCards.innerHTML = "";
+
+  detail.paragraphs.slice(0, 3).forEach((paragraph, index) => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = `virtual-stage-card stage-${["one","two","three"][index] || "one"}`;
+    card.dataset.virtualPhase = String(index);
+    card.setAttribute("aria-label", `Explore phase ${index + 1}: ${names[index]}`);
+
+    const indexLine = document.createElement("span");
+    indexLine.className = "virtual-card-index";
+    indexLine.innerHTML = `<span>PHASE ${String(index+1).padStart(2,"0")} / PROJECTION</span><i></i>`;
+
+    const art = document.createElement("div");
+    art.className = `virtual-art virtual-art-${system}`;
+    art.innerHTML = buildVirtualIllustration(system, index, config.accent);
+    art.setAttribute("aria-hidden", "true");
+
+    const title = document.createElement("strong");
+    title.className = "virtual-card-title";
+    title.textContent = names[index] || `PHASE ${index+1}`;
+
+    const description = document.createElement("span");
+    description.className = "virtual-card-description";
+    description.textContent = paragraph.length > 138 ? paragraph.slice(0, 135).trimEnd() + "…" : paragraph;
+
+    const hint = document.createElement("span");
+    hint.className = "virtual-card-hint";
+    hint.textContent = "SELECT PROJECTION TO FOCUS ↗";
+
+    card.append(indexLine, art, title, description, hint);
+    card.addEventListener("click", () => presentVirtualPhase(index));
+    virtualStageCards.appendChild(card);
+  });
+  setVirtualPhase(0, false);
+}
+
+async function presentVirtualPhase(index) {
+  if (!activeWorldConfig || !deepContent[currentSection]) return;
+  const detail = deepContent[currentSection][activeDeepIndex];
+  const paragraph = detail.paragraphs[index];
+  if (!paragraph) return;
+  const token = ++deepRenderToken;
+  setVirtualPhase(index, true);
+  speakAndTypeAssistant(paragraph, token);
+  await typeDeepNarrative([paragraph], token);
+}
+
+function openDeepExploration(system, index = 0) {
+  const config = worldConfig[system];
+  if (!config) return;
+  activeDeepIndex = Math.max(0, Math.min(index, config.modules.length - 1));
+  deepExploration.style.setProperty("--world-accent", config.accent);
+  deepExploration.style.setProperty("--world-font", config.font);
+  deepWorldStatus.textContent = `${config.title} / DEEP EXPLORATION`;
+  deepEyebrow.textContent = config.eyebrow;
+  deepExploration.hidden = false;
+  worldGuide.classList.remove("active");
+  renderDeepIndex(system);
+  requestAnimationFrame(() => deepExploration.classList.add("active"));
+  showDeepModule(activeDeepIndex, true);
+}
+
+async function showDeepModule(index, narrate = true) {
+  if (!activeWorldConfig) return;
+  const system = currentSection;
+  const config = worldConfig[system];
+  activeDeepIndex = Math.max(0, Math.min(index, config.modules.length - 1));
+  const module = config.modules[activeDeepIndex];
+  const detail = deepContent[system][activeDeepIndex];
+  const token = ++deepRenderToken;
+
+  deepIndex.querySelectorAll(".deep-index-item").forEach((button,i)=>button.classList.toggle("active",i===activeDeepIndex));
+  deepTitle.textContent = module.title;
+  deepSubtitle.textContent = detail.subtitle;
+  deepTitle.style.fontFamily = config.font;
+  deepVisualTitle.textContent = detail.visualTitle;
+  deepVisualCaption.textContent = detail.caption;
+  renderDeepDemo(system, activeDeepIndex);
+  renderVirtualProcessScene(system, activeDeepIndex);
+
+  if (narrate) {
+    // Voice, assistant captions, long-form explanation and spatial focus begin together.
+    speakAndTypeAssistant(detail.narration, token);
+    await typeDeepNarrative(detail.paragraphs, token);
+  } else {
+    deepNarrative.textContent = detail.paragraphs.join("\n\n");
+    virtualAssistantMessage.textContent = detail.narration;
+    setVirtualPhase(0, false);
+  }
+
+  deepPreviousButton.disabled = activeDeepIndex === 0;
+  deepNextButton.textContent = activeDeepIndex === config.modules.length - 1 ? "FINISH WORLD DIVE →" : "NEXT LAYER →";
+}
+
+function closeDeepExploration() {
+  deepRenderToken++;
+  cancelGuideSpeech();
+  deepExploration.classList.remove("active");
+  window.setTimeout(() => {
+    deepExploration.hidden = true;
+    if (!worldGuide.hidden) requestAnimationFrame(() => worldGuide.classList.add("active"));
+  }, 560);
+}
+
+function buildGuideSteps(config) {
+  return [
+    {
+      label: "WORLD WELCOME",
+      message: `${config.welcome} You can take a quick guided tour, or choose EXPLORE DEEPER to see the architecture explained with a visual model and an interactive concept simulation.`,
+      speech: `${config.welcome} Would you like to explore how this world works in greater detail? Choose the deeper exploration whenever you're ready.`,
+      target: -1
+    },
+    ...config.modules.map((module, index) => ({
+      label: `LAYER ${String(index + 1).padStart(2, "0")} / ${module.title}`,
+      message: `${module.guide} Choose EXPLORE DEEPER to see the visual model and try a guided simulation of this layer.`,
+      speech: module.guide,
+      target: index
+    })),
+    {
+      label: "INTRODUCTION COMPLETE",
+      message: `That completes the quick introduction to the ${config.title}. You can revisit any layer, or open its deeper exploration to study the design, follow the visual walkthrough and try the interactive concept model.`,
+      speech: `That completes the quick introduction to the ${config.title}. You can revisit any layer or choose a deeper interactive exploration.`,
+      target: -1
+    }
+  ];
+}
+
+function revealWorldGuide(config) {
+  guideSteps = buildGuideSteps(config);
+  guideStepIndex = 0;
+  worldGuide.hidden = false;
+  requestAnimationFrame(() => worldGuide.classList.add("active"));
+  showGuideStep(0, false);
+}
+
+async function showGuideStep(index, userSelected = false) {
+  if (!guideSteps.length) return;
+  guideStepIndex = Math.max(0, Math.min(index, guideSteps.length - 1));
+  const step = guideSteps[guideStepIndex];
+  const token = ++guideRenderToken;
+  guideName.textContent = `NEXUS GUIDE / ${activeWorldConfig?.title || "WORLD"}`;
+  guideStepState.textContent = step.label;
+  guideMessage.textContent = "";
+  guideMessage.classList.add("typing");
+
+  document.querySelectorAll(".world-module").forEach((card, i) => {
+    card.classList.toggle("focused", step.target === i);
+  });
+  if (userSelected && step.target >= 0) {
+    const targetCard = document.querySelectorAll(".world-module")[step.target];
+    targetCard?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  guideNextButton.textContent = guideStepIndex === guideSteps.length - 1 ? "FINISH INTRO →" : "CONTINUE →";
+  guideDeepButton.textContent = step.target >= 0 ? "EXPLORE THIS LAYER ✦" : "EXPLORE DEEPER ✦";
+  // Voice and typewriter begin together so the guide's spoken words are mirrored on screen.
+  speakGuideText(step.speech);
+  for (const character of step.message) {
+    if (token !== guideRenderToken) return;
+    guideMessage.textContent += character;
+    await sleep(25);
+  }
+  if (token !== guideRenderToken) return;
+  guideMessage.classList.remove("typing");
+}
+
+function revealGuideAgain() {
+  if (!guideSteps.length) return;
+  guideReopenButton.hidden = true;
+  worldGuide.hidden = false;
+  requestAnimationFrame(() => worldGuide.classList.add("active"));
+  showGuideStep(guideStepIndex, false);
+}
+
+function hideWorldGuide() {
+  cancelGuideSpeech();
+  worldGuide.classList.remove("active");
+  worldGuide.hidden = true;
+  guideReopenButton.hidden = false;
+}
+
+function returnToGateway() {
+  worldJourneyToken++;
+  guideRenderToken++;
+  cancelGuideSpeech();
+  worldGuide.classList.remove("active");
+  worldGuide.hidden = true;
+  guideReopenButton.hidden = true;
+  deepRenderToken++;
+  deepExploration.classList.remove("active");
+  deepExploration.hidden = true;
+  worldExperience.classList.remove("active", "formed");
+  window.setTimeout(() => {
+    worldExperience.hidden = true;
+    openSection(currentSection);
+  }, 650);
+}
+
+function resetWorldExperience() {
+  clearTimeout(invitationTimer);
+  worldJourneyToken++;
+  guideRenderToken++;
+  closeInvite(true);
+  stopCrystalAnimation();
+  cancelGuideSpeech();
+  routeOrbitSequence.classList.remove("active");
+  routeOrbitSequence.hidden = true;
+  orbitRunToken++;
+  cancelAnimationFrame(orbitFrame);
+  worldTravelScreen.classList.remove("active", "speeding", "route-intelligence", "route-security", "route-companion", "route-operations", "route-development");
+  worldTravelScreen.hidden = true;
+  worldExperience.classList.remove("active", "formed");
+  worldExperience.hidden = true;
+  worldGuide.classList.remove("active");
+  worldGuide.hidden = true;
+  guideReopenButton.hidden = true;
+  deepRenderToken++;
+  deepExploration.classList.remove("active");
+  deepExploration.hidden = true;
+  guideSteps = [];
+}
+
+crystalEnter.addEventListener("click", enterSelectedWorld);
+
+// Drag the guide freely within the current virtual scene or world viewport.
+makeGuideDraggable(virtualAssistant, [virtualAssistantHandle], deepVirtualSpace);
+makeGuideDraggable(worldGuide, [worldGuide.querySelector(".guide-panel-top"), worldGuide.querySelector(".guide-presence")]);
+virtualAssistantReset.addEventListener("click", () => {
+  virtualAssistant.style.position = "absolute";
+  virtualAssistant.style.left = "50%";
+  virtualAssistant.style.top = "49%";
+  virtualAssistant.style.right = "auto";
+  virtualAssistant.style.bottom = "auto";
+  virtualAssistant.style.transform = "translate(-50%,-50%)";
+});
+virtualWorkbenchJump.addEventListener("click", () => {
+  deepContentGrid?.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+inviteDismiss.addEventListener("click", () => { worldJourneyToken++; closeInvite(); });
+guideVoiceButton.addEventListener("click", () => {
+  guideVoiceEnabled = !guideVoiceEnabled;
+  guideVoiceButton.textContent = guideVoiceEnabled ? "VOICE: ON" : "VOICE: OFF";
+  if (!guideVoiceEnabled) cancelGuideSpeech();
+  else if (guideSteps[guideStepIndex]) speakGuideText(guideSteps[guideStepIndex].speech);
+});
+guideReplayButton.addEventListener("click", () => {
+  const step = guideSteps[guideStepIndex];
+  if (step) speakGuideText(step.speech);
+});
+guideNextButton.addEventListener("click", () => {
+  if (guideStepIndex >= guideSteps.length - 1) {
+    hideWorldGuide();
+  } else {
+    showGuideStep(guideStepIndex + 1, true);
+  }
+});
+guideDeepButton.addEventListener("click", () => {
+  const step = guideSteps[guideStepIndex];
+  const targetIndex = step && step.target >= 0 ? step.target : 0;
+  openDeepExploration(currentSection, targetIndex);
+});
+guideReopenButton.addEventListener("click", revealGuideAgain);
+worldReturnButton.addEventListener("click", returnToGateway);
+deepCloseButton.addEventListener("click", closeDeepExploration);
+deepPreviousButton.addEventListener("click", () => showDeepModule(activeDeepIndex - 1, true));
+deepNextButton.addEventListener("click", () => {
+  if (activeDeepIndex >= worldConfig[currentSection].modules.length - 1) closeDeepExploration();
+  else showDeepModule(activeDeepIndex + 1, true);
+});
+deepVoiceButton.addEventListener("click", () => {
+  guideVoiceEnabled = !guideVoiceEnabled;
+  deepVoiceButton.textContent = guideVoiceEnabled ? "VOICE: ON" : "VOICE: OFF";
+  guideVoiceButton.textContent = guideVoiceEnabled ? "VOICE: ON" : "VOICE: OFF";
+  if (!guideVoiceEnabled) {
+    cancelGuideSpeech();
+    virtualAssistantMessage.classList.remove("typing");
+  } else speakAndTypeAssistant(deepContent[currentSection][activeDeepIndex].narration, deepRenderToken);
+});
+deepReplayButton.addEventListener("click", () => speakAndTypeAssistant(deepContent[currentSection][activeDeepIndex].narration, deepRenderToken));
+
+window.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    if (!deepExploration.hidden && deepExploration.classList.contains("active")) closeDeepExploration();
+    else if (!worldInvite.hidden && worldInvite.classList.contains("active")) { worldJourneyToken++; closeInvite(); }
+    else if (!worldExperience.hidden && worldExperience.classList.contains("active")) returnToGateway();
+  }
+});
+
+/* Invitation timing is connected to the existing gateway navigation below. */
+
+
 /* ---------------- NEXUS gateway navigation ---------------- */
 const sections = {
   overview: ["ENTER THE NEXUS WORLD", "An evolving Windows-first AI desktop environment exploring intelligence, security, digital presence and a new way to interact with your computer. Choose a system to explore."],
@@ -1245,6 +4418,10 @@ const sections = {
 function openSection(name) {
   const selectedName = sections[name] ? name : "overview";
   const data = sections[selectedName];
+  currentSection = selectedName;
+  clearTimeout(invitationTimer);
+  closeInvite(true);
+
   $("gatewayHeading").textContent = data[0];
   $("gatewayDescription").textContent = data[1];
 
@@ -1252,17 +4429,27 @@ function openSection(name) {
     button.classList.toggle("selected", button.dataset.section === selectedName);
   });
 
+  // Cancel any invitation typing or world transition belonging to the previous selection.
+  worldJourneyToken++;
   const detail = $("gatewayDetail");
   if (selectedName === "overview") {
     detail.classList.remove("show");
     $("detailHeading").textContent = "";
     $("detailDescription").textContent = "";
-  } else {
-    $("detailHeading").textContent = data[0];
-    $("detailDescription").textContent = data[1];
-    detail.classList.remove("show");
-    requestAnimationFrame(() => detail.classList.add("show"));
+    return;
   }
+
+  $("detailHeading").textContent = data[0];
+  $("detailDescription").textContent = data[1];
+  detail.classList.remove("show");
+  requestAnimationFrame(() => detail.classList.add("show"));
+
+  // Let the visitor read the short introduction before the invitation arrives.
+  invitationTimer = window.setTimeout(() => {
+    if (currentSection === selectedName && gatewayScreen.classList.contains("active")) {
+      showWorldInvite(selectedName);
+    }
+  }, 2100);
 }
 
 document.querySelectorAll("[data-section]").forEach(button => {
@@ -1271,6 +4458,7 @@ document.querySelectorAll("[data-section]").forEach(button => {
 
 /* ---------------- Replay full experience ---------------- */
 function replayExperience() {
+  resetWorldExperience();
   sequenceToken++;
   stage = "void";
   elapsed = 0;
